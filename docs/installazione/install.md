@@ -323,5 +323,5 @@
 
      ![mandrakodi_bot_psw](../images/mandrakodi_bot_psw.png)<br> Per eventuali errori consultare la sezione "[FAQ](../faq/faq.md)"
      
-     9. N.B.: **non aggiungere MAI** link alla sezione "**Preferiti**" di Kodi 
+     N.B.: **non aggiungere MAI** link/sexioni nwi "**Preferiti**" di Kodi 
      
