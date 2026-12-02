@@ -2,11 +2,11 @@
 
 ------
 
-!!! tip "Ace, flussi P2P ad alta qualità"
-    Sono link che sfruttano un protocollo basato sulla condivisione di flussi streaming tramite rete **p2p** (peer to peer) creando interconnessioni dirette tra più utenti senza transitare per un server/sito, proprio come con i famosi  eMule/Torrent<br>Questo significa che “chi guarda in streaming, trasmette anche agli altri utenti, ovvero *più utenti guardano e condividono a loro volta con altri interconnessi*, *meno blocchi ci sono durante la visione*”: **questo avviene esclusivamente se sul proprio router viene aperta la porta 8621 Udp**
+!!! tip "Wiseplay, è l'app alternativa di emergenza qualora Mandrakodi risulti non operativo"
+    L'app utilizza una sua lista reperibile tramite bottone dedicato nel Bot '@nandrakodibot'<br> Wiseplay è disponibile per smartphone/tablet/tv/chiavette/box/Firestick 
 
-!!! warning "Lingua contenuti"
-    I link Ace sono **praticamente totalmente stranieri**, in quanto in Italia - salvo rarissime occasioni - poco utilizzati per *mancanza della cultura* di condivisione alla base di tutti i sistemi P2P 
+!!! warning "Disponibilità dei contenuti"
+    La **lista è meno fornita rispetto Mandrakodi**, trattandosi di una soluzione temporanea di ripiego<br> Inutile quindi lamentarsene in merito
 
 ------
 
