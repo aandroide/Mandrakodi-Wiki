@@ -307,3 +307,10 @@ Basta **cambiare** server DNS, impostandone uno che non oscura
     * Da app Downloader eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a> <br>
     * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
 
+??? info "Alternativa Dns Changer: Firedns"
+    **App open source gratuita**
+
+    
+    * Installare [Firedns](github.com/downlevel/firedns/releases/latest) (Codice Downloader: 8088747)<br>
+    * Da app Downloader eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a> <br>
+    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
