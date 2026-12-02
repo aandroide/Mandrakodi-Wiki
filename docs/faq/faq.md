@@ -63,7 +63,7 @@
     **Motivo:** La Wiki dispone di un  *calendario settimanale degli eventi sportivi*  
     **Soluzione:**  Nella Home Page della  Wiki c'è "widget" e pulsante del calendario con info sui canali **italiani e stranieri** dove vengono trasmessi, canali da ricercare autonomamante nella varie sezioni dell'addon (*non fissarsi* sul solo contenuto con *commento in italiano*, i canali *stranieri* spesso offrono *maggiore qualità e stabilità*) 
 
-??? info "15) Quando accedo a Mandrakodi / o in  una sezione,  la schermata è vuota con ".." sullo schermo"
+??? info "15) Quando accedo a Mandrakodi / o in  una sezione,  la schermata è vuota con ".." sullo schermo o(filtro attivo)"
     **Motivo:** E' attivo il filtro "Già Visti" [(Foto)](../images/kodi_filtro_attivo.png){ target="_blank" }<br>    **Soluzione:**  Con telecomando spostarsi a sinistra / su Smarthpne & Tablet spostarsi sulla sinistra, appare menù "Opzioni visualizzazioni", cliccare su "Già Visti" e scorrere fino a "Tutto"  [(Foto)](../images/kodi_filtro_disattivare.png){ target="_blank" }
 
 ??? info "16) Non è più presente sezione che utilizzavo spesso /  Link che usavo spesso non si avvia più"
