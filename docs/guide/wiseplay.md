@@ -35,32 +35,15 @@
 
 ------
 
-!!! important "Fase 2 - Player interno Kodi / Player esterno (es. Vlc, Mx Player)"
-    - "**ENGINE**":   sfrutta motore di Ace **rimanendo all'interno di Kodi**  usando il suo **player interno** <br>                           (richieste più risorse hardware, solo per device con 2Gb Ram)
-    - "**DIRETTO**":   sfrutta motore di Ace ma **esce da Kodi** usando un **player esterno** (es. Vlc, Mx Player) <br>                           (richieste meno risorse hardware, per dispositivi con 1,5Gb Ram)  
+!!! important "Fase 2 - Importare lista"
+      
 
-??? info "Opzione **ENGINE**"
-    **Play all'interno di Kodi**
+??? info "Wiseplay/Liftplay*"
+    **Aggiunta lista**
 
-    * Avviare Kodi
-    * In Mandrakodi avviare un link Ace
-    * Usare opzione "**ENGINE**"
-
-
-
-!!! warning "Attenzione"
-    Per "Opzione DIRETTO" prima eseguire procedura per abilitare i "[Players Esterni](../guide/players.md)" (se non precedentemente eseguita)
-
-??? info "Opzione **DIRETTO**"
-    **Play fuori da Kodi (es. Vlc, Mx Player)**
-
-    * Avviare Kodi
-    * In Mandrakodi avviare un link Ace
-    * Usare opzione "**DIRETTO**"
-    * Selezionare "**org.free.aceserve**"
-    * Selezionare player esterno (es. Vlc, Mx Player)
-
-
+    * Avviare Wiseplay/Liftplay 
+    * Premere tasto"+"
+    * Incollare/scrivere url della lista fornita con apposito bottone dal Bot
 
 ------
 
