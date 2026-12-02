@@ -22,7 +22,7 @@
 ??? info "Wiseplay per Chiavette/Tv/Box/Firestick"
     **Installer per dispositivi no touch**
 
-    * <a href="https://github.com/campipaolo/Mandrakodi-Wiki/releases/download/Files/wiseplay-no-touch-8_1_33.apk" target="_blank">Smartphone/Tablet</a> <br>(Codice Downloader: 9850690)
+    * <a href="https://github.com/campipaolo/Mandrakodi-Wiki/releases/download/Files/wiseplay-no-touch-8_1_33.apk" target="_blank">Chiavette/Tv/Box/Firestick</a> <br>(Codice Downloader: 9850690)
     * Avviare Wiseplay
 
 ??? info "Liftplay per iOS/iPad"
