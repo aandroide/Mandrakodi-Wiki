@@ -3,7 +3,7 @@
 ------
 
 !!! tip "Wiseplay, è l'app alternativa di emergenza qualora Mandrakodi risulti non operativo"
-    L'app utilizza una sua lista reperibile tramite bottone dedicato nel Bot '@nandrakodibot'<br> Wiseplay è disponibile per Android Smartphone/Tablet/Tv/Chiavette/Box/Firestick<br> Liftplay è invece medesima app per dispositivi Apple
+    L'app utilizza una sua lista reperibile tramite bottone dedicato nel Bot '@nandrakodibot'<br> **Wiseplay** è disponibile per Android Smartphone/Tablet/Tv/Chiavette/Box/Firestick<br> **Liftplay** è medesima app per dispositivi Apple
 
 !!! warning "Disponibilità dei contenuti"
     La **lista è meno fornita rispetto Mandrakodi**, trattandosi di una soluzione temporanea di ripiego<br> Inutile quindi lamentarsene in merito
@@ -16,25 +16,20 @@
 ??? info "Wiseplay per Smartphone/Tablet"
     **Installer per dispositivi touch**
 
-    * <a href="https://download.acestream.media/products/acestream-full/win/latest" target="_blank">Windows</a> 
-    * Avviare Acestream
+    * <a href="https://download.acestream.media/products/acestream-full/win/latest" target="_blank">Smartphone/Tablet</a> <br> (Codice Downloader: 4392945)
+    * Avviare Wiseplay 
 
 ??? info "Wiseplay per Chiavette/Tv/Box/Firestick"
     **Installer per dispositivi no touch**
 
-    * <a href="https://www.dropbox.com/scl/fi/uz8q15arnixvo47e9odbm/Aceserve-1.5.5-32bit.apk?rlkey=lhvtazx8sfqmrbd4qdsfsw1l9&st=nzwzt76l&dl=1" target="_blank">Android ARMV7A 32bit</a> Chiavette/Tv/Box/Firestick Android 9 - 12 (Downloader: 6823138)
-    <br>
-    * <a href="https://www.dropbox.com/scl/fi/sz1kjiwgtnww1bjsmryfn/Aceserve-1.5.5-64bit.apk?rlkey=u8ekpvc4yq14wzvrwburg7jis&st=86575k8p&dl=1" target="_blank">Android ARMV8A 64bit</a> Smartphone/Tablet Android 12 - 16 (Downloader: 8748281)
-    <br>
-    * Avviare AceServe una prima volta per dare i permessi
-    * Premere "START" per avviare [(Foto)](../images/aceserve_start.png){ target="_blank" }
-    * Tornare alla home page col tasto dedicato per **lasciarlo aperto in background**
+    * a href="https://download.acestream.media/products/acestream-full/win/latest" target="_blank">Smartphone/Tablet</a> <br>(Codice Downloader: 9850690)
+    * Avviare Wiseplay
 
 ??? info "Liftplay per iOS/iPad"
     **Installer per dispositivi Apple**
 
-    * <a href="https://download.acestream.media/products/acestream-full/win/latest" target="_blank">Windows</a> 
-    * Avviare Acestream
+    * <a href="https://download.acestream.media/products/acestream-full/win/latest" target="_blank">iOS/iPad</a> 
+    * Avviare Wiseplay 
 
 
 
