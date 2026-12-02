@@ -2,308 +2,216 @@
 
 ------
 
-!!! tip "DNS: questi sconosciuti"
+!!! tip "Ace, flussi P2P ad alta qualità"
+    Sono link che sfruttano un protocollo basato sulla condivisione di flussi streaming tramite rete **p2p** (peer to peer) creando interconnessioni dirette tra più utenti senza transitare per un server/sito, proprio come con i famosi  eMule/Torrent<br>Questo significa che “chi guarda in streaming, trasmette anche agli altri utenti, ovvero *più utenti guardano e condividono a loro volta con altri interconnessi*, *meno blocchi ci sono durante la visione*”: **questo avviene esclusivamente se sul proprio router viene aperta la porta 8621 Udp**
 
-❓ Cosa c'entra con KODI/MANDRAKODI?
-
-La maggior parte dei siti di streaming italiani non ha server in Italia: la magistratura, non potendo chiuderli, chiede a tutti i provider Internet di oscurarli, ossia di cancellare i record dei siti dal loro database
-In questo modo, chiunque usi i loro DNS (tutti in pratica) non riuscirà a raggiungerli
-Alcuni siti cercano di contrastare questi continui oscuramenti cambiando dominio di frequente (pertanto a volte potrebbero andare, a volte no), altri invece hanno proprio rinunciato a modificarlo<br>
-Per provare se il vostro problema sia davvero legato ai DNS basta visitare con un browser lo stesso sito (esempio https://1.dlhd.sx)<br>
-Se la pagina non si apre, o se vi compare la scritta che il sito è sotto sequestro, avete i DNS di default
-
-❓ Come posso RISOLVERE?
-Basta **cambiare** server DNS, impostandone uno che non oscura
-
-!!! warning "DNS: obbligatori al giorno d'oggi!"
-    Mandrakodi, come anche altri addon, non fa altro che visitare i vari siti per estrapolarne il contenuto, anch'esso **senza** aver impostato i **DNS**, **non** sarà in grado di **raggiungere** i vari **siti** delle porprie fonti web
+!!! warning "Lingua contenuti"
+    I link Ace sono **praticamente totalmente stranieri**, in quanto in Italia - salvo rarissime occasioni - poco utilizzati per *mancanza della cultura* di condivisione alla base di tutti i sistemi P2P 
 
 ------
 
-!!! important "<span id="dns">DNS suggeriti</span>"    
-    Di seguito elenco DNS suggeriti per rete **fissa** e **mobile** (scegliere uno dei due proposti)
+!!! important "Fase 1 - Installazione"
+    **Installare** sul proprio dispositivo  
 
-??? info "DNS rete fissa"
-    **Elenco DNS**
+??? info "Acestream per Windows"
+    **Installer per Windows**
 
-    * Opendns formato **IPV4**:<br>
-      208.67.222.222<br>
-      208.67.220.220
+    * <a href="https://download.acestream.media/products/acestream-full/win/latest" target="_blank">Windows</a> 
+    * Avviare Acestream
+
+??? info "AceServe per Android Smarthpone/Tablet/Chiavette/Tv/Box/Firestick"
+    **Installer MOD per Android Smarthpone/Tablet/Chiavette/Tv/Box/Firestick**
+
+    * <a href="https://www.dropbox.com/scl/fi/uz8q15arnixvo47e9odbm/Aceserve-1.5.5-32bit.apk?rlkey=lhvtazx8sfqmrbd4qdsfsw1l9&st=nzwzt76l&dl=1" target="_blank">Android ARMV7A 32bit</a> Chiavette/Tv/Box/Firestick Android 9 - 12 (Downloader: 6823138)
+    <br>
+    * <a href="https://www.dropbox.com/scl/fi/sz1kjiwgtnww1bjsmryfn/Aceserve-1.5.5-64bit.apk?rlkey=u8ekpvc4yq14wzvrwburg7jis&st=86575k8p&dl=1" target="_blank">Android ARMV8A 64bit</a> Smartphone/Tablet Android 12 - 16 (Downloader: 8748281)
+    <br>
+    * Avviare AceServe una prima volta per dare i permessi
+    * Premere "START" per avviare [(Foto)](../images/aceserve_start.png){ target="_blank" }
+    * Tornare alla home page col tasto dedicato per **lasciarlo aperto in background**
+
+
+
+??? info "Acestream per Linux"
+    **Pacchetti per Linux**
+
+    * <a href="https://github.com/jaimejj54/acestream-flatpak/releases/latest" target="_blank">Flatpak (Distro senza Snap)</a> - Play con opzione "ENGINE"
+    * <a href="https://snapcraft.io/acestreamplayer" target="_blank">Snap (Distro senza Flatpak)</a> - Play con opzione "DIRETTO"
+    * Avviare Acestream
+
+??? info "Acestream per macOS"
+    **AceStream Engine su macOS con Docker**
+
+    * Installare Homebrew
     
-    * Opendns formato **IPV6**:<br>
-      2620:119:35::35<br>
-      2620:119:53::53
+    Apri il **Terminale** (`⌘ + Spazio` → `Terminale`) ed esegui:
     
-    * Cloudflare formato **IPV4**:<br>
-      1.1.1.1<br>
-      1.0.0.1
+    ```bash
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    ```
     
-    * Cloudflare formato **IPV6**:<br>
-      2606:4700:4700::1111<br>
-      2606:4700:4700::1001
-
-??? info "DNS  rete mobile"
-    **Elenco DNS**
-
-    * Opendns:<br>
-      dns.opendns.com
-      
-    * Cloudflare:<br> 
-      1dot1dot1dot1.cloudflare-dns.com 
+    Al termine, segui gli eventuali comandi mostrati dall'installer per aggiungere Homebrew al `PATH`.
+    
+    Verifica:
+    
+    ```bash
+    brew --version
+    ```
+    
+    > `curl` è già incluso in macOS. Non è necessario installarlo.
+    
+    * Installare Docker Desktop, VLC e jq
+    
+    Esegui:
+    
+    ```bash
+    brew install --cask docker vlc
+    brew install jq
+    ```
+    
+    Avvia **Docker Desktop** dal menu Applicazioni e attendi che sia pronto.
+    
+    Verifica Docker e Docker Compose:
+    
+    ```bash
+    docker --version
+    docker compose version
+    ```
+    
+    Verifica `jq`:
+    
+    ```bash
+    jq --version
+    ```
+    
+    * Creare la cartella del progetto
+    
+    ```bash
+    mkdir -p ~/acestream-engine
+    cd ~/acestream-engine
+    ```
+    
+    * Creare il file Docker Compose
+    
+    Apri il file:
+    
+    ```bash
+    nano docker-compose.yml
+    ```
+    
+    Incolla questo contenuto:
+    
+    ```yaml
+    services:
+      acestream:
+        container_name: AcestreamEngine
+        image: wafy80/acestream:latest
+        restart: unless-stopped
+        ports:
+          - "6878:6878"
+          - "8621:8621/udp"
+    ```
+    
+    Salva e chiudi `nano`:
+    
+    1. `Control + O`
+    2. `Invio`
+    3. `Control + X`
+    
+    Controlla il file:
+    
+    ```bash
+    cat docker-compose.yml
+    ```
+    
+    * Avviare AceStream Engine
+    
+    Dalla cartella del progetto:
+    
+    ```bash
+    cd ~/acestream-engine
+    docker compose up -d
+    ```
+    
+    Controlla lo stato:
+    
+    ```bash
+    docker compose ps
+    ```
+    
+    * Verificare che AceStream sia avviato
+    
+    Esegui:
+    
+    ```bash
+    curl -sS "http://127.0.0.1:6878/webui/api/service?method=get_version" | jq
+    ```
+    
+    Nella risposta controlla:
+    
+    ```json
+    "error": null
+    ```
 
 ------
 
-!!! important "<span id="dnsrouter">Guide per router di rete fissa</span>"
-    Di seguito guide per impostare i DNS sui router dei principali Internet Service Provider Italiani (menù/voci **potrebbero variare leggermente** a seconda del modello e del firmware cambiato nel tempo)
+!!! important "Localsend (invio apk  a dispositivo no touch)"
+    **Inviare** apk a Chiavette/Tv/Box/Firestick
 
-??? info "Vodafone FTTC & FTTH (Station Wifi 6)"
-    **Vodafone Station Revolution (FTTC) e Vodafone Station Wifi 6 (FTTH)**
+    * Installare "Localsend" su **entrambi** i dispositivi "mittente" e "ricevente"
+    * <a href="https://localsend.org/it/download" target="_blank">Loalsend</a>  Windows/macOS/Linux/Android/iOS/Chiavette/Tv/Box/Firestick<br>
+    * Firestick con **Fire OS 5.x.x.x**: [LocalSend Android 5](https://github.com/campipaolo/Mandrakodi-Wiki/releases/download/Files/LocalSend_1_8_0_Android5.apk)(Downloader: 8728368)<br>
+    * Avviare Localsend **prima** sul dispositivo "ricevente" e **poi** su quello "mittente"
+    * Sul dispositivo "mittente" premere "Invia" e poi "File" 
+    * Selezionare files da inviare
+    * Selezionare dispositivo "ricevente"
+    * Sul dispositivo "ricevente" dare conferma per ricevere  
+    * N.B.: la cartella "**Download**" è quella di default per la ricezione dei files
+    * Sul dispositivo "ricevente" in alto a destra l'icona a fianco alla “i” elenca la cronologia
 
-    * Con un browser (Chrome, Firefox, ecc.) da un dispositivo connesso alla Station 
-    * Digitare nella barra degli indirizzi: http://vodafone.station/ 
-    * Inserire le credenziali di accesso 
-      Se non sono state cambiate, si trovano sull'etichetta posta sotto / lato della Station 
-    * Nell'angolo in alto a destra un menu a tendina,  o un pulsante che mostri la modalità  attuale (es. "Modalità base"), selezionare “**Modalità Utente Esperto**” 
-    * Nel menu a sinistra o in alto, cliccare su "Internet" 
-    * All'interno di questa sezione, cliccare la voce "DNS" 
-    * Nella sezione “**DNS Sicuro**”, selezionare “**Manuale**” 
-    * Appena sotto attivare opzione “Configura il DNS per tutti i tuoi dispositivi” 
-    * Inserire i dns sia in formato **IPV4** che **IPV6** 
-    * Salvare i cambiamenti premendo il pulsante “**Applica**” 
-    * Riavviare Vodafine Station 
-    * Eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a>
-    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
+------
 
-??? info "Vodafone FTTC  & FTTH (Modem 7)"
-    **Vodafone Modem Seven FTTC & FTTH**
+!!! important "Fase 2 - Player interno Kodi / Player esterno (es. Vlc, Mx Player)"
+    - "**ENGINE**":   sfrutta motore di Ace **rimanendo all'interno di Kodi**  usando il suo **player interno** <br>                           (richieste più risorse hardware, solo per device con 2Gb Ram)
+    - "**DIRETTO**":   sfrutta motore di Ace ma **esce da Kodi** usando un **player esterno** (es. Vlc, Mx Player) <br>                           (richieste meno risorse hardware, per dispositivi con 1,5Gb Ram)  
 
-    * Dns non si possono inserire sul router dell’operatore 
-    * Inserirli sul **singolo dispositivo**
+??? info "Opzione **ENGINE**"
+    **Play all'interno di Kodi**
 
-
-
-??? info "Iliad"
-    **IliadBox FTTH**
-
-    * Con un browser (Chrome, Firefox, ecc.) da un dispositivo connesso alla Station 
-    * Digitare nella barra degli indirizzi: 192.168.1.254 
-    * Effettuare l’accesso al pannello di gestione dell’iliadbox inserendo la password scelta
-    * Doppio clic sull’icona Parametri della iliadbox
-    * Cliccare su ""**Modalità avanzata**"" 
-    * Doppio clic su "**DHCP**"" 
-    * Selezionare scheda Server DHCP 
-    * Inserire dns primario e secondario in formato **IPV4** 
-    * Cliccare su Salva e poi su OK 
-    * Doppio clic su "**Configurazione IPv6**" 
-    * Selezionare scheda DNS IPv6 
-    * Spuntare la voce "**Forza l’uso di server DNS IPv6 personalizzati**" 
-    * Inserire dns primario e secondario in formato **IPV6** 
-    * Eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a>
-    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
+    * Avviare Kodi
+    * In Mandrakodi avviare un link Ace
+    * Usare opzione "**ENGINE**"
 
 
 
-??? info "Fastweb"
-    **Fastweb FTTH**
+!!! warning "Attenzione"
+    Per "Opzione DIRETTO" prima eseguire procedura per abilitare i "[Players Esterni](../guide/players.md)" (se non precedentemente eseguita)
 
-    * Con un browser (Chrome, Firefox, ecc.) da un dispositivo connesso alla Station 
-    * Digitare nella barra degli indirizzi: 192.168.1.254
-    * Nell'angolo in alto a destra un menu a tendina,  o un pulsante che mostri la modalità attuale (es. "Modalità base"), selezionare “**Modalità Utente Esperto**” 
-    * Cliccare sulla scheda “**Internet**”
-    * Nella sezione “DNS & DDNS”  disabilitare “**DNS protetto**”
-    * Salvare le modifiche 
-    * Sui vari dispositivi ricreare connessione alla rete Fastweb in modalità avanzata 
-    * Sui vari dispositivi impostare manualmente i Dns 
-    * Eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a>
-    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
+??? info "Opzione **DIRETTO**"
+    **Play fuori da Kodi (es. Vlc, Mx Player)**
 
-
-
-??? info "Poste"
-    **Poste FTTH**
-
-    * Con un browser (Chrome, Firefox, ecc.) da un dispositivo connesso alla Station 
-    * Digitare l'indirizzo IP del router ed inserire le credenziali, indicate nell'etichetta sul router
-    * In alto premere su “**Rete Locale**”
-    * Sulla sinistra premere su ”LAN”
-    * Sulla destra selezionare “**Server DHCP**” 
-    * Nella sezione “ISP DNS” premere “**Off**” 
-    * Inserire i  Dns in formato **IPV4** 
-    * Salvare le modifiche
-    * Eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a>
-    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
-
-
-
-??? info "WINDTRE"
-    **WINDTRE FTTC e FTTH**
-
-    * Verificare se attivo il servizio “Più Sicuri Casa & Ufficio controlla” 
-    * Da browser digitare l’indirizzo https://test.sicurezzaw3.it 
-    * Se attivo disattivarlo da app windtre / area clienti / servizio clienti
-    * Con un browser (Chrome, Firefox, ecc.) da un dispositivo connesso al Router
-    * Digitare l'indirizzo IP del router ed inserire le credenziali, indicate nell'etichetta sul router 
-    * Accedere  al menu di configurazione tramite il pulsante (tre linee in alto a destra) 
-    * Selezionare  sezione “Network”  e poi  “**Rete Locale LAN**”
-    * Scorrere le impostazioni fino alla sezione “Valori DNS” impostare DNS su “**DNS statico**” 
-    * nserire i dns in formato **IPV4**
-    * Salvare la configurazione cliccando sul tasto “Applica” 
-    * Eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a>
-    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
-
-
-
-??? info "Aruba"
-    **Aruba  FTTH**
-
-    * N.B.: necessario richiedere **IP Pubblico Dinamico** con una tantum €10 
-    * Con un browser (Chrome, Firefox, ecc.) da un dispositivo connesso al Router 
-    * Digitare nella barra degli indirizzi: 192.168.1.1 
-    * fare login come utente "admin",  tutta la stringa dopo la voce "D-SN", dopo l'ultimo carattere della stringa, scrivere "@aruba" (in minuscolo) riportata sul retro del router
-    * Gestione e diagnosi, **Ipv6 Switch**
-    * **Abilitazione IPv6**: off 
-    * Rete locale, LAN, **IPv4**, Server DHCP
-    * Server DHCP: ON
-    * ISP dns: OFF 
-    * DNS Primario: inserire DNS primario in formato **Ipv4** 
-    * DNS Secondario: inserire DNS primario in formato **Ipv4** 
-    * Eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a>
-    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
-
-
-
-??? info "Edison"
-    **Edison  FTTC e FTTH**
-
-    * Dns non si possono inserire né sul router dell’operatore né sul singolo dispositivo poiché non vengono comunque accettati, è possibile con:
-    * Solo Router di proprietà (rifare i passaggi di attivazione seguendo link inviato via mail al momento dell'attivazione linea)
-    * Router di proprietà in cascata a quello dell'operatore (dns da inserire su quello di proprietà)
-
-
-
-??? info "Tim"
-    **Tim FTTC e FTTH**
-
-    * Dns non si possono inserire sul router dell’operatore 
-    * Inserirli sul **singolo dispositivo** (SOLO Dns Opendns)
-
-
-
-
-??? info "SKY Wifi"
-    **SKY Wifi  FTTH**
-
-    * Dns non si possono inserire né sul router dell’operatore  né sul singolo dispositivo poiché non vengono comunque accettati
-    * Scaricare [Dns Changer](https://github.com/campipaolo/Mandrakodi-Wiki/releases/download/Files/DNSChanger-32bit.apk)<br> (Codice Downloader: 3588028)<be>
-    * Eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a>
-    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
-
-
-
-??? info "Eolo"
-    **Eolo FWA**
-
-    * Dns non si possono inserire né sul router dell’operatore  né sul singolo dispositivo poiché non vengono comunque accettati, è possibile con:
-    * Router di proprietà in cascata a quello dell'operatore (dns da inserire su quello di proprietà) 
-    * Router di proprietà richiedendo **IP Pubblico Statico** a €4,90 al mese
+    * Avviare Kodi
+    * In Mandrakodi avviare un link Ace
+    * Usare opzione "**DIRETTO**"
+    * Selezionare "**org.free.aceserve**"
+    * Selezionare player esterno (es. Vlc, Mx Player)
 
 
 
 ------
 
-!!! important "<span id="dnsdispositivo">DNS su singolo dipositivo</span>"
-    Di seguito guide per impostare i DNS sui **singolo dispositivo** ove router non disponga di opzione per inserirli al suo interno e per connessioni di rete mobile/hotspot 
+!!! important "EXTRA - AceServe con dispositivi poco performanti"
+    Con *dispositivi poco performanti*  (tv/chiavetta con 1Gb/1,5Gb Ram e 8Gb storage) è consigliabile eseguire AceServe su **altro dispositivo** (generalmente smartphone/tablet) **purché connesso alla medesima rete,**  sfruttando maggiori risorse per cache disco e ram 
 
-??? info "Android Smartphone/Tablet (a seconda della marca e del modello, alcuni passaggi potrebbero essere diversi)"
-    **Smartphone/Tablet**
+??? info "Kodi su Tv/Chiavetta + AceServe su Android Smartphone/Tablet"
+    **Eseguire AceServe su dispositivo terzo**
 
-    * Impostazioni, rete e internet
-    * In alto a destra premere su icona a forma di matita (modifica impostazioni) 
-    * Se attivo disattivarlo da app windtre / area clienti / servizio clienti
-    * Nella sezione “Impostazioni IP” selezionare “**IP Statico**”
-    * Nella sezione “Gateway” inserire ip del proprio router (es. 192.168.1.1)
-    * Nella sezione “Lunghezza prefisso rete” inserire “24”
-    * Nella sezione “Indirizzo IP” inserire ip diverso da Gateway (es. 192.168.1.10)
-    * Nelle sezioni “DNS 1” e “DNS 2” inserire Dns primario e secondario
-    * Inserire i dns in formato **IPV4**
-    * Salvare le impostazioni 
-    * Eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a>
-    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
-
-??? info "Android Tv/Chiavette/Box"
-    **Tv/Chiavette/Box**
-
-    * Impostazioni (icona a forma di ingranaggio in alto a destra)
-    * Rete Internet 
-    * Selezionare la propria connessione wifi
-    * Nella sezione “Impostazioni IP” e selezionare “**Statico**”
-    * Nella sezione “Indirizzo IP” inserire ip diverso da quello del proprio router
-    * Nella sezione “Lunghezza prefisso rete” inserire “24”
-    * Nelle sezioni “DNS 1” e “DNS 2” inserire Dns primario e secondario
-    * Inserire i dns in formato **IPV4**
-    * Salvare le impostazioni 
-    * Eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a>
-    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
-
-??? info "Firestick"
-    **Chiavette Firestick Fire OS** 
-
-    * Cliccare su "Impostazioni"
-    * Selezionare "Sistemi" 
-    * Selezionare "WI-FI"
-    * Selezionare la tua rete WI-FI e **dimentica la rete WI-FI** premendo il pulsante con 3 linee
-    * Nella sezione “Indirizzo IP” inserire ip diverso da quello del proprio router
-    * Premere il pulsante di selezione
-    * Selezionare la propria rete WI-FI
-    * Immettere la psw WI-FI e fare clic su "Avanzate"
-    * Inserire ip diverso da quello del proprio router 
-    * Per il “Gateway” predefinito, inserire ip del proprio router (es. 192.168.1.1)
-    *  Inserire '24' per 'Lunghezza prefisso di rete' e fare clic su 'Avanti'
-    * Inserire i dns in formato **IPV4**
-    * Eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a>
-    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
-
-??? info "Iphone"
-    **Smartphone**
-
-    * Da App Store installare "App DNS & IP Changer - Secure VPN"
-    * Selezionare i Dns desiderati
-    * Eeguire <a href="https://dnsleaktest.com" target="_blank">test dns</a>
-    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
-
-
-
-??? info "Rete mobile: Smartphone/Tablet (a seconda della marca e del modello, alcuni passaggi potrebbero essere diversi)"
-    **Smartphone/Tablet Android**
-
-    * Impostazioni, rete e internet
-    * Selezionare “DNS Privato”
-    * Selezionare “Nome host del provider DNS Privato”
-    * Inserire DNS per rete mobile
-    * Eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a>
-    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
-
-??? info "Rete Mobile: Smartphone Android + Tablet/Chiavetta/Tv/Box/Firestick in Hotspot "
-    **Smartphone Android + dispositivo in Hotspot**
-
-    Sullo Smartphone Android:<br>
-    * "Dns Privato" disattivato<br>
-    
-    Su Tablet/Chiavetta/Tv/Box/Firestick (FireOS v6.x/7.x):<br>
-    * Scaricare [Dns Changer](https://github.com/campipaolo/Mandrakodi-Wiki/releases/download/Files/DNSChanger-32bit.apk)<br> (Codice Downloader: 3588028)
-    * Avviare e selezionare i DNS da applicare 
-    * Da app Downloader eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a>
-    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
-
-??? info "Rete Mobile: iPhone + Tablet/Chiavetta/Tv/Box/Firestick in Hotspot "
-    **iPhone + dispositivo in Hotspot**
-
-    Su iPhone:<br>
-    * Nessuna modifica da apportare<br>
-    
-    Su Tablet/Chiavetta/Tv/Box/Firestick (FireOS v6.x/7.x):<br>
-    * Installare [Dns Changer](https://github.com/campipaolo/Mandrakodi-Wiki/releases/download/Files/DNSChanger-32bit.apk) (Codice Downloader: 3588028)<br> 
-    * Avviare e selezionare i DNS da applicare<br> 
-    * Da app Downloader eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a> <br>
-    * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
+    * Installare AcesServe su smartphone/tablet
+    * Avviare AcesServe sullo smartphone
+    * Avviare Kodi su Tv/Chiavetta, dalla pagina principale, scorrere su addon
+    * Tenere premuto sull'icona di Mandrakodi, poi "Impostazioni"
+    * Nella scheda "**Personal List**", poi "**Appo1**", copiare come da foto inserendo IP smartphone
+      ![acestream_app01](../images/acestream_app01.jpg)
+    * N.B.: **IP smartphone** è visibile dalle proprietà della connessione Wifi
+    * In Mandrakodi provare un qualunque link ace sempre e solo con opzione “**ENGINE**”
 
