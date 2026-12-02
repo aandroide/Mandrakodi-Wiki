@@ -16,20 +16,20 @@
 ??? info "Wiseplay per Smartphone/Tablet"
     **Installer per dispositivi touch**
 
-    * <a href="https://download.acestream.media/products/acestream-full/win/latest" target="_blank">Smartphone/Tablet</a> <br> (Codice Downloader: 4392945)
+    * <a href="https://github.com/campipaolo/Mandrakodi-Wiki/releases/download/Files/wiseplay_touch-8_2_2.apk" target="_blank">Smartphone/Tablet</a> <br> (Codice Downloader: 4392945)
     * Avviare Wiseplay 
 
 ??? info "Wiseplay per Chiavette/Tv/Box/Firestick"
     **Installer per dispositivi no touch**
 
-    * a href="https://download.acestream.media/products/acestream-full/win/latest" target="_blank">Smartphone/Tablet</a> <br>(Codice Downloader: 9850690)
+    * a href="https://github.com/campipaolo/Mandrakodi-Wiki/releases/download/Files/wiseplay-no-touch-8_1_33.apk" target="_blank">Smartphone/Tablet</a> <br>(Codice Downloader: 9850690)
     * Avviare Wiseplay
 
 ??? info "Liftplay per iOS/iPad"
     **Installer per dispositivi Apple**
 
-    * <a href="https://download.acestream.media/products/acestream-full/win/latest" target="_blank">iOS/iPad</a> 
-    * Avviare Wiseplay 
+    * Dal App Store installare Liftplay 
+    * Avviare Liftplay 
 
 
 
