@@ -38,12 +38,12 @@
 !!! important "Fase 2 - Importare lista"
       
 
-??? info "Wiseplay/Liftplay*"
+??? info "Wiseplay/Liftplay"
     **Aggiunta lista**
 
     * Avviare Wiseplay/Liftplay 
-    * Premere tasto"+"
-    * Incollare/scrivere url della lista fornita con apposito bottone dal Bot
+    * Premere tasto "+"
+    * Incollare/scrivere url della lista fornito con apposito bottone dal Bot
 
 ------
 
