@@ -311,6 +311,6 @@ Basta **cambiare** server DNS, impostandone uno che non oscura
     **App open source gratuita**
 
     
-    * Installare [FireDns](https://github.com/downlevel/firedns/releases/latest)<br>Codice Downloader: 8088747)<br>
+    * Installare [FireDns](https://github.com/downlevel/firedns/releases/latest)<br>(Codice Downloader: 8088747)<br>
     * Da app Downloader eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a> <br>
     * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
