@@ -39,8 +39,8 @@
     **Motivo:** Il link recuperato da MandraKodi e inviato al player non funziona  
     **Soluzione:** Cambiare link cercando autonomamente come da regolamento
 
-??? info "9) Link Sky Scaduto xx/xx/xxxx xx:xx:xx (Sezione Sport/Lista Canali/Sky oppure Live/Sky)"
-    **Motivo:** Il "Token" viene **aggiornato** manualmente **ogni giorno SOLO SE** lo sviluppatore può farlo  
+??? info "9) Link Sky Mpd in sezione Live/Italy Epg non si avviano"
+    **Motivo:**  Può capitare anche se la password è inserita correttamente, Il "Token" degli Mpd viene **aggiornato** manualmente **ogni giorno SOLO SE** lo sviluppatore può farlo  
     **Soluzione:** Cambiare sezione **senza segnalare e/o chiedere quando e se verrà aggiornato**
 
 ??? info "10) La sezione Last Minute non è aggiornata / quando vengono inseriti i link"
