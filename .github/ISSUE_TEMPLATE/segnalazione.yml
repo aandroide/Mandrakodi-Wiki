@@ -1,0 +1,158 @@
+name: Segnalazione sezione non funzionante
+description: Segnala una sezione intera non funzionante (non singoli link offline)
+title: "[Segnalazione] "
+labels: ["sezione non funzionante"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Segnala solo se l'INTERA sezione risulta inaccessibile con errore dell'addon, non per singoli link offline.
+        Compila tutti i campi obbligatori. Le segnalazioni gia presenti non vengono registrate di nuovo (la issue doppia viene chiusa in automatico).
+        Non c'e un tempo di risoluzione garantito: dipende dalla complessita del problema.
+        La segnalazione resta associata al tuo nome utente GitHub.
+  - type: checkboxes
+    id: controlli
+    attributes:
+      label: Controlli preliminari
+      options:
+        - label: Ho svuotato la cache di Kodi
+          required: true
+        - label: Ho aggiornato il codice da Help Me, voce Update Code
+          required: true
+        - label: Ho controllato la configurazione DNS (router o dispositivo) e fatto il test DNS (con Extended test il provider deve risultare quello dei DNS impostati)
+          required: true
+        - label: Ho provato la sezione da connessioni diverse, fissa e mobile
+          required: true
+  - type: dropdown
+    id: sezione
+    attributes:
+      label: Sezione (Categoria, Sotto-Categoria, Contenuto)
+      description: Scegli la voce esatta che non funziona
+      options:
+        - "Sport > Live Eventi > Lista 1 (Daddy)"
+        - "Sport > Live Eventi > Lista 2 (Platin - Ace)"
+        - "Sport > Live Eventi > Lista 3 (Sportzonline)"
+        - "Sport > Live Eventi > Lista 4 (SportzX)"
+        - "Sport > Live Eventi > Lista 5 (Futlibre)"
+        - "Sport > Live Eventi > Lista 6 (Live Tv)"
+        - "Sport > Liste Canali > MPD (Nazioni)"
+        - "Sport > Liste Canali > MPD (All)"
+        - "Sport > Liste Canali > Sky (M3U8)"
+        - "Sport > Liste Canali > Lista Ace 1"
+        - "Sport > Liste Canali > Lista Ace 2"
+        - "Sport > Liste Canali > Free Live Sport"
+        - "Sport > Liste Canali > Mediahosting Channel"
+        - "Sport > Liste Canali > Lista 1 (Github 1)"
+        - "Sport > Liste Canali > Lista 2 (Github 2)"
+        - "Sport > Liste Canali > Lista 3 (Rocktalk)"
+        - "Sport > Liste Canali > Lista 4 (Partite)"
+        - "Sport > Liste Canali > Lista 5 (Sportsonline)"
+        - "Sport > Liste Canali > Lista 6 (Sports99)"
+        - "Sport > Liste Canali > Lista 7 (Rustinco Tv)"
+        - "Sport > Liste Canali > Lista 8 (Daddy)"
+        - "Sport > Roja Tube"
+        - "Sport > Sport Replay > Soccer Replay"
+        - "Sport > Sport Replay > Motor Sport Replay"
+        - "Sport > Sport Replay > NBA Replay"
+        - "Sport > Sport Replay > WNBA Replay"
+        - "Sport > Sport Replay > Eurolegue Replay"
+        - "Sport > Sport Replay > NFL Condensed Replay"
+        - "Sport > Sport Replay > UFC Replay"
+        - "Sport > Sport Replay > Tennis Replay"
+        - "Sport > Sport Replay > WWE Replay"
+        - "Live > Italy DVB"
+        - "Live > Italy Regionals"
+        - "Live > Italy Sprts"
+        - "Live > Ita Daddy"
+        - "Live > Ita Estero (Vpn CH)"
+        - "Live > Europe Tv"
+        - "Live > Internationals"
+        - "Live > World Ita"
+        - "Live > Mesiaset Play"
+        - "Live > Samsung Tv"
+        - "Live > Samsung Tv Plus"
+        - "Live > LG Tv"
+        - "Live > Canali Tvtap (SD)"
+        - "Live > Mandra IPTV"
+        - "Live > Ace Search"
+        - "Live > News"
+        - "Live > World Webcam"
+        - "On Demand > Movie Club > Sala 1"
+        - "On Demand > Movie Club > K-Drama"
+        - "On Demand > Movie Club > Vod Iptv 1"
+        - "On Demand > Movie Club > Vod Iptv 2"
+        - "On Demand > Anime & Cartoon"
+        - "On Demand > Old Tv"
+        - "On Demand > Doctor Who"
+        - "On Demand > Raiplay"
+        - "On Demand > Pluto Tv"
+        - "On Demand > Federmoto Tv"
+        - "On Demand > MandraTube"
+        - "Radio > Nazionali"
+        - "Radio > Regionali"
+        - "Radio > Web Radio"
+        - "Radio > Radio Locale"
+    validations:
+      required: true
+  - type: dropdown
+    id: nazione
+    attributes:
+      label: Dettaglio Nazione
+      description: Solo per Sport > Liste Canali > MPD (Nazioni), altrimenti lascia vuoto
+      options:
+        - "Italy"
+        - "Australia"
+        - "Austria"
+        - "Brasile"
+        - "Canada"
+        - "Cechia"
+        - "Colombia"
+        - "Croatia"
+        - "France"
+        - "Germny"
+        - "Greece"
+        - "Hungary"
+        - "Lituania"
+        - "Mexico"
+        - "Nederlan"
+        - "New Zeland"
+        - "Poland"
+        - "Portugal"
+        - "Serbia"
+        - "Spain"
+        - "Sweeden"
+        - "Swiss"
+        - "South Corea"
+        - "Ukraina"
+        - "United Arab Emirate"
+        - "United Kindom"
+        - "Usa"
+    validations:
+      required: false
+  - type: dropdown
+    id: problema
+    attributes:
+      label: Tipo di Problema
+      options:
+        - "INTERA sezione offline (NON singolo link)"
+    validations:
+      required: true
+  - type: dropdown
+    id: piattaforma
+    attributes:
+      label: Dispositivo / Piattaforma
+      options:
+        - "Android Tv/Chiavette/Box"
+        - "Fire Tv Stick/Fire Cube Tv"
+        - "Pc Windows/Mac/Linux"
+        - "Smartphone-Tablet Android / iPhone-iPad"
+        - "RPI-Pc LibreElec"
+    validations:
+      required: true
+  - type: checkboxes
+    id: conferma
+    attributes:
+      label: Conferma
+      options:
+        - label: Dichiaro che la segnalazione riguarda l'INTERA sezione e non solo alcuni link
+          required: true

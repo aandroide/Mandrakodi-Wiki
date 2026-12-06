@@ -167,7 +167,7 @@
 
 <div class="segnalazioni-widget">
   <div class="segnalazioni-info">
-    <span class="cal-badge cal-badge-attesa"><span class="dot"></span>Attesa <strong id="cnt-attesa">-</strong></span>
+    <span class="cal-badge cal-badge-attesa"><span class="dot"></span>In lavorazione <strong id="cnt-attesa">-</strong></span>
     <span class="cal-badge cal-badge-live"><span class="dot"></span>Offline <strong id="cnt-offline">-</strong></span>
   </div>
 
@@ -236,7 +236,7 @@
 </style>
 
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwTQJzxvLspR-1GdYh1wOXSLrF8h4TIeswEAIUJGtM9z1I4pIUZD3N_ANO2oewKmaI/exec";
+const REPO_SEGNALAZIONI = "campipaolo/Mandrakodi-Wiki";
 
 
 
@@ -249,21 +249,22 @@ function caricaSegnalazioni() {
   elemOffline.innerText = "...";
   elemAttesa.innerText = "...";
 
-  const cacheBuster = "&_ts=" + new Date().getTime();
+  const api = "https://api.github.com/repos/" + REPO_SEGNALAZIONI + "/issues?state=open&per_page=100&labels=" +
+    encodeURIComponent("sezione non funzionante");
 
-  fetch(SCRIPT_URL + "?action=getOpen" + cacheBuster, { method: "GET" })
+  fetch(api, { cache: "no-cache", headers: { "Accept": "application/vnd.github+json" } })
     .then(function(res) { return res.json(); })
     .then(function(data) {
       let countOffline = 0;
       let countAttesa = 0;
 
-      if (Array.isArray(data)) {
-        data.forEach(function(item) {
-          const st = (item.stato || '').toString().trim().toUpperCase();
-          if (st === "OFFLINE") countOffline++;
-          if (st === "IN ATTESA") countAttesa++;
-        });
-      }
+      if (!Array.isArray(data)) throw new Error("risposta non valida");
+      data.forEach(function(item) {
+        if (item.pull_request) return;
+        const inLavorazione = (item.labels || []).some(function(l) { return l.name === "in lavorazione"; });
+        if (inLavorazione) countAttesa++;
+        else countOffline++;
+      });
     
       elemOffline.innerText = countOffline;
       elemAttesa.innerText = countAttesa;
