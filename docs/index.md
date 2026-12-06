@@ -166,126 +166,22 @@
 ------
 
 <div class="segnalazioni-widget">
-  <div class="segnalazioni-info">
-    <span class="cal-badge cal-badge-attesa"><span class="dot"></span>In lavorazione <strong id="cnt-attesa">-</strong></span>
-    <span class="cal-badge cal-badge-live"><span class="dot"></span>Offline <strong id="cnt-offline">-</strong></span>
-  </div>
-
-  <div class="segnalazioni-actions">
-    <!-- Pulsante Ricarica Dinamico -->
-    <button id="btn-reload" onclick="caricaSegnalazioni()" title="Ricarica conteggio">
-      🔄
-    </button>
-
-    <!-- Segnalazioni -->
-    <a href="segnalazioni/ticket_issue/" class="cal-btn">Segnalazioni ›</a>
-  </div>
+  <a href="segnalazioni/ticket_issue/" class="cal-btn">Segnalazioni ›</a>
 </div>
 
 <style>
-/* Stesso linguaggio visivo delle barre del calendario qui sopra: badge col puntino colorato
-   invece della pillola piena, cosi' i due riquadri in home sembrano un'unica famiglia. */
+/* Stesso riquadro delle barre del calendario qui sopra, con il solo pulsante alla pagina Segnalazioni. */
 .segnalazioni-widget {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   background: linear-gradient(180deg, rgba(150,150,150,0.10), rgba(150,150,150,0.04));
   border: 1px solid rgba(150, 150, 150, 0.25);
   border-radius: 10px;
   padding: 12px 16px;
   margin: 15px 0;
-  gap: 10px;
-  flex-wrap: wrap;
-  color: inherit;
 }
-
-.segnalazioni-info {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.cal-badge-attesa { color: #ffb74d; border-color: rgba(255, 160, 0, 0.35); }
-
-.segnalazioni-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-#btn-reload {
-  background: rgba(150, 150, 150, 0.08);
-  color: inherit;
-  border: 1px solid rgba(150, 150, 150, 0.3);
-  border-radius: 20px;
-  padding: 6px 9px;
-  cursor: pointer;
-  font-size: 0.9em;
-  line-height: 1;
-}
-
-#btn-reload:hover {
-  background: rgba(150, 150, 150, 0.18);
-}
-
-.spin {
-  animation: spin 0.8s linear infinite;
-}
-@keyframes spin { 100% { transform: rotate(360deg); } }
 </style>
-
-<script>
-const REPO_SEGNALAZIONI = "campipaolo/Mandrakodi-Wiki";
-
-
-
-function caricaSegnalazioni() {
-  const btnReload = document.getElementById('btn-reload');
-  const elemOffline = document.getElementById('cnt-offline');
-  const elemAttesa = document.getElementById('cnt-attesa');
-
-  if (btnReload) btnReload.classList.add('spin');
-  elemOffline.innerText = "...";
-  elemAttesa.innerText = "...";
-
-  const api = "https://api.github.com/repos/" + REPO_SEGNALAZIONI + "/issues?state=open&per_page=100&labels=" +
-    encodeURIComponent("sezione non funzionante");
-
-  fetch(api, { cache: "no-cache", headers: { "Accept": "application/vnd.github+json" } })
-    .then(function(res) { return res.json(); })
-    .then(function(data) {
-      let countOffline = 0;
-      let countAttesa = 0;
-
-      if (!Array.isArray(data)) throw new Error("risposta non valida");
-      data.forEach(function(item) {
-        if (item.pull_request) return;
-        const inLavorazione = (item.labels || []).some(function(l) { return l.name === "in lavorazione"; });
-        if (inLavorazione) countAttesa++;
-        else countOffline++;
-      });
-    
-      elemOffline.innerText = countOffline;
-      elemAttesa.innerText = countAttesa;
-    })
-    .catch(function(err) {
-      console.error("Errore conteggio segnalazioni:", err);
-      elemOffline.innerText = "Err";
-      elemAttesa.innerText = "Err";
-    })
-    .finally(function() {
-      if (btnReload) btnReload.classList.remove('spin');
-    });
-
-}
-
-if (document.readyState === "complete" || document.readyState === "interactive") {
-  setTimeout(caricaSegnalazioni, 1);
-} else {
-  document.addEventListener("DOMContentLoaded", caricaSegnalazioni);
-}
-</script>
 
 ------
 
