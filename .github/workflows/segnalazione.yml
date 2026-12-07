@@ -37,6 +37,7 @@ jobs:
               ['sezione non funzionante', 'd73a4a'],
               ['duplicata', 'cfd3d7'],
               ['in lavorazione', '0288d1'],
+              ['dns non conformi', 'fbca04'],
             ];
             for (const [name, color] of etichette) {
               try {
@@ -55,6 +56,38 @@ jobs:
               issue_number: issue.number,
               labels: ['sezione non funzionante'],
             });
+
+            // DNS obbligatori: la segnalazione resta aperta solo se i DNS dichiarati sono quelli
+            // suggeriti dalla wiki (Cloudflare o OpenDNS). Con qualsiasi altro DNS, compresi
+            // quelli del provider, viene chiusa subito spiegando il motivo.
+            // Le issue senza il campo DNS (modulo vecchio) non vengono controllate.
+            if (/###\s+DNS 1/.test(body)) {
+              const dnsDichiarati = (campo('DNS 1') + ' ' + campo('DNS 2')).toLowerCase();
+              const SUGGERITI = /cloudflare|opendns|cisco|\b1\.1\.1\.1\b|\b1\.0\.0\.1\b|\b208\.67\.222\.222\b|\b208\.67\.220\.220\b/;
+              if (!SUGGERITI.test(dnsDichiarati)) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  body: 'Segnalazione chiusa automaticamente: i DNS indicati non sono quelli suggeriti dalla wiki (Cloudflare o OpenDNS). Con i DNS del proprio operatore alcuni siti risultano bloccati, e una sezione puo sembrare non funzionante anche se l\'addon funziona.\n\nImposta i DNS suggeriti seguendo la guida DNS della wiki, menu Guide, voce DNS. Poi rifai il test su https://dnsleaktest.com con Extended test: deve comparire il nome dei DNS che hai impostato. Se dopo il cambio la sezione continua a non funzionare, apri una nuova segnalazione con i nuovi DNS.',
+                });
+                await github.rest.issues.addLabels({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  labels: ['dns non conformi'],
+                });
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  title: `[Segnalazione] ${sezione}`,
+                  state: 'closed',
+                  state_reason: 'not_planned',
+                });
+                return;
+              }
+            }
 
             const chiave = nazione ? `${sezione} > ${nazione}` : sezione;
             const titolo = `[Segnalazione] ${chiave}`;
