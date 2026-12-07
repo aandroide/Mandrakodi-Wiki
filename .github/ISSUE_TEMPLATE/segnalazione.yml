@@ -23,6 +23,30 @@ body:
           required: true
         - label: Ho provato la sezione da connessioni diverse, fissa e mobile
           required: true
+  - type: input
+    id: dns1
+    attributes:
+      label: DNS 1
+      description: Primo DNS mostrato dal test su https://dnsleaktest.com (Extended test). Come impostare e controllare i DNS lo trovi nella guida DNS della wiki (menu Guide, voce DNS).
+      placeholder: "Es. 1.1.1.1 Cloudflare"
+    validations:
+      required: true
+  - type: input
+    id: dns2
+    attributes:
+      label: DNS 2
+      description: Secondo DNS mostrato dal test. Se ne compare uno solo, lascia vuoto.
+      placeholder: "Es. 1.0.0.1 Cloudflare"
+    validations:
+      required: false
+  - type: input
+    id: paese_dns
+    attributes:
+      label: Nazione dei DNS
+      description: Nazione indicata dal test accanto ai DNS.
+      placeholder: "Es. Italia"
+    validations:
+      required: true
   - type: dropdown
     id: sezione
     attributes:
