@@ -12,7 +12,8 @@ title: Segnalazioni
 !!! important "Inviare una nuova segnalazione"
     - Per inviare una segnalazione serve un account GitHub (gratuito): il pulsante "Invia Nuova Segnalazione" apre il modulo su GitHub, dove si accede con il proprio account.
     - Nel modulo compilare tutti i campi obbligatori: controlli preliminari, sezione, dispositivo e conferma finale. La nazione va scelta solo per Sport > Liste Canali > MPD (Nazioni).
-    - La segnalazione resta associata al proprio nome utente GitHub, che compare nella colonna "Segnalato da".
+    - Prima di aprire il modulo il pulsante verifica in automatico i DNS: la segnalazione si puo inviare solo con i DNS suggeriti dalla wiki (Cloudflare o OpenDNS), altrimenti viene spiegato il motivo.
+- La segnalazione resta associata al proprio nome utente GitHub, che compare nella colonna "Segnalato da".
     - Eventuali segnalazioni gia presenti non vengono registrate di nuovo: la segnalazione doppia viene chiusa in automatico.
     - Dopo l'invio, ricaricare questa pagina per vedere la segnalazione nella tabella "Segnalazioni Attive".
 
@@ -84,7 +85,7 @@ title: Segnalazioni
   <div class="ticket-form">
     <h3>📌 Invia Nuova Segnalazione</h3>
     <p>Il modulo si apre su GitHub: accedi con il tuo account, compila i campi e premi Create per inviare.</p>
-    <a id="btn-invia" class="btn-submit" href="https://github.com/campipaolo/Mandrakodi-Wiki/issues/new?template=segnalazione.yml" target="_blank" rel="noopener">Invia Nuova Segnalazione</a>
+    <a id="btn-invia" class="btn-submit" href="../verifica-dns.html">Invia Nuova Segnalazione</a>
 
   </div>
 </div>
