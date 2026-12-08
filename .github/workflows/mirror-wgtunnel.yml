@@ -16,6 +16,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Check for new version and Download
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - << 'EOF'
           import urllib.request
@@ -26,7 +28,10 @@ jobs:
 
           upstream_api = "https://api.github.com/repos/wgtunnel/android/releases/latest"
           local_release_api = "https://api.github.com/repos/campipaolo/Mandrakodi-Wiki/releases/tags/Files"
-          headers = {"User-Agent": "Mozilla/5.0"}
+          headers = {
+              "User-Agent": "Mozilla/5.0",
+              "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+          }
 
           def fetch_json(url):
               req = urllib.request.Request(url, headers=headers)
@@ -99,4 +104,3 @@ jobs:
           overwrite_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          
