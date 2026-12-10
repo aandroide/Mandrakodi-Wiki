@@ -93,7 +93,7 @@ title: Segnalazioni
 
 <script>
 (function() {
-  var REPO = "campipaolo/Mandrakodi-Wiki";
+  var REPO = "aandroide/Mandrakodi-Wiki";
 
   function esc(s) {
     return String(s == null ? "" : s)
