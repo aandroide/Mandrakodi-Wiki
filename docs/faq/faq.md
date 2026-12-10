@@ -94,7 +94,7 @@
 
 ??? info "24) La maschera delle impostazioni addon è vuota"
     **Motivo:** Si è corrotto il file delle impostazioni [(Foto)](../images/mandrakodi_settings_error.jpeg){ target="_blank" }<br>
-    **Soluzione:** Entrare in Mandrakodi, sezione "Help Me", premere "**Delete Settings**"[(Foto)](../images/mandrakod_reset_settings.png){ target="_blank" }<br> Qualora il problema persista disinstallare Mandrakodi confermando eliminazione dati, uscire da Kodi, pulire cache e riavviare il dispositivo 
+    **Soluzione:** Entrare in Mandrakodi, sezione "Help Me", premere "**Delete Settings**"[(Foto)](../images/mandrakodi_settings_reset.png){ target="_blank" }<br> Qualora il problema persista disinstallare Mandrakodi confermando eliminazione dati, uscire da Kodi, pulire cache e riavviare il dispositivo 
 
 ??? info "25) Posso aggiungere contenuti alla sezione "Preferiti" di Kodi?"
     **Motivo:** NO, l'addon recupera i link dei contenuti di volta in volta per mantenerli aggiornati<br>
