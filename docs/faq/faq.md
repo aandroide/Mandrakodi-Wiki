@@ -92,7 +92,11 @@
     **Motivo:** La password è scritta sbagliata o è da rigenerare [(Foto)](../images/mandrakodi_psw_error.jpg){ target="_blank" }<br>
     **Soluzione:** Premendo il pulsante "SI" è possibile vedere la password *attualmente impostata* e verificare se combacia con quella generata dal Bot tramite pulsante dedicato (**non inviare MAI lo screenshot**) [(Foto)](../images/mandrakodi_psw_verify.jpg){ target="_blank" }<br> Qualora il problema persista, disinstallare Mandrakodi e reinstallarlo eliminando i dati utente quando richiesto, pulire cache Kodi e riavviare il dispositivo 
 
-??? info "24) Posso aggiungere contenuti alla sezione "Preferiti" di Kodi?"
+??? info "24) La maschera delle impostazioni addon è vuota"
+    **Motivo:** Si è corrotto il file delle impostazioni [(Foto)](../images/mandrakodi_settings_error.jpeg){ target="_blank" }<br>
+    **Soluzione:** Entrare in Mandrakodi, sezione "Help Me", premere "**Delete Settings**"[(Foto)](../images/mandrakod_reset_settings.png){ target="_blank" }<br> Qualora il problema persista disinstallare Mandrakodi confermando eliminazione dati, uscire da Kodi, pulire cache e riavviare il dispositivo 
+
+??? info "25) Posso aggiungere contenuti alla sezione "Preferiti" di Kodi?"
     **Motivo:** NO, l'addon recupera i link dei contenuti di volta in volta per mantenerli aggiornati<br>
     **Soluzione:** **Non aggiungere MAI** link / sezioni nei "**Preferiti**" di Kodi 
     
