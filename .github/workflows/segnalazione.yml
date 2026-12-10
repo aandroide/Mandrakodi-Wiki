@@ -2,7 +2,7 @@ name: Gestione segnalazioni
 
 on:
   issues:
-    types: [opened]
+    types: [opened, closed]
 
 permissions:
   issues: write
@@ -10,7 +10,7 @@ permissions:
 jobs:
   gestisci:
     runs-on: ubuntu-latest
-    if: contains(github.event.issue.body, '### Sezione')
+    if: github.event.action == 'opened' && contains(github.event.issue.body, '### Sezione')
     steps:
       - uses: actions/github-script@v7
         with:
@@ -95,19 +95,22 @@ jobs:
             const aperte = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
-              state: 'open',
+              state: 'all',
               labels: 'sezione non funzionante',
               per_page: 100,
             });
 
-            const doppia = aperte.find(i => i.number !== issue.number && i.title === titolo);
+            // Contano le aperte e quelle Offline (chiuse come not planned, non dal bot).
+            const attiva = i => i.state === 'open' || (i.state_reason === 'not_planned' &&
+              !i.labels.some(l => l.name === 'duplicata' || l.name === 'dns non conformi'));
+            const doppia = aperte.find(i => i.number !== issue.number && i.title === titolo && attiva(i));
 
             if (doppia) {
               await github.rest.issues.createComment({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: issue.number,
-                body: `Segnalazione chiusa automaticamente perche doppia: la sezione ${chiave} e gia segnalata in #${doppia.number}, ancora aperta. Per gli aggiornamenti segui quella segnalazione.`,
+                body: `Segnalazione chiusa automaticamente perche doppia: la sezione ${chiave} e gia segnalata in #${doppia.number}. Per gli aggiornamenti segui quella segnalazione.`,
               });
               await github.rest.issues.addLabels({
                 owner: context.repo.owner,
@@ -132,3 +135,21 @@ jobs:
               issue_number: issue.number,
               title: titolo,
             });
+
+  # Solo chi gestisce il repo puo mettere una sezione Offline: se chi ha segnalato
+  # chiude la propria issue come not planned, viene registrata come completata.
+  controlla-chiusura:
+    runs-on: ubuntu-latest
+    if: github.event.action == 'closed' && github.event.issue.state_reason == 'not_planned'
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const repo = { owner: context.repo.owner, repo: context.repo.repo };
+            const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
+              ...repo, username: context.payload.sender.login,
+            });
+            if (['admin', 'maintain', 'write', 'triage'].includes(data.role_name)) return;
+            const issue = { ...repo, issue_number: context.payload.issue.number };
+            await github.rest.issues.update({ ...issue, state: 'open' });
+            await github.rest.issues.update({ ...issue, state: 'closed', state_reason: 'completed' });
