@@ -1,173 +1,155 @@
-name: Segnalazione sezione non funzionante
-description: Segnala una sezione intera non funzionante (non singoli link offline)
-title: "[Segnalazione] "
-labels: ["sezione non funzionante"]
-body:
-  - type: markdown
-    attributes:
-      value: |
-        Segnala solo se l'INTERA sezione risulta inaccessibile con errore dell'addon, non per singoli link offline.
-        Compila tutti i campi obbligatori. Le segnalazioni gia presenti non vengono registrate di nuovo (la issue doppia viene chiusa in automatico).
-        Non c'e un tempo di risoluzione garantito: dipende dalla complessita del problema.
-        La segnalazione resta associata al tuo nome utente GitHub.
-  - type: checkboxes
-    id: controlli
-    attributes:
-      label: Controlli preliminari
-      options:
-        - label: Ho svuotato la cache di Kodi
-          required: true
-        - label: Ho aggiornato il codice da Help Me, voce Update Code
-          required: true
-        - label: Ho controllato la configurazione DNS (router o dispositivo) e fatto il test DNS (con Extended test il provider deve risultare quello dei DNS impostati)
-          required: true
-        - label: Ho provato la sezione da connessioni diverse, fissa e mobile
-          required: true
-  - type: input
-    id: dns1
-    attributes:
-      label: DNS 1
-      description: Primo DNS mostrato dal test su https://dnsleaktest.com (Extended test). Come impostare e controllare i DNS lo trovi nella guida DNS della wiki (menu Guide, voce DNS).
-      placeholder: "Es. 1.1.1.1 Cloudflare"
-    validations:
-      required: true
-  - type: input
-    id: dns2
-    attributes:
-      label: DNS 2
-      description: Secondo DNS mostrato dal test. Se ne compare uno solo, lascia vuoto.
-      placeholder: "Es. 1.0.0.1 Cloudflare"
-    validations:
-      required: false
-  - type: input
-    id: paese_dns
-    attributes:
-      label: Nazione dei DNS
-      description: Nazione indicata dal test accanto ai DNS.
-      placeholder: "Es. Italia"
-    validations:
-      required: true
-  - type: dropdown
-    id: sezione
-    attributes:
-      label: Sezione (Categoria, Sotto-Categoria, Contenuto)
-      description: Scegli la voce esatta che non funziona
-      options:
-        - "Sport > Lista Eventi > Lista 1 (Daddy)"
-        - "Sport > Lista Eventi > Lista 2 (Platin - Ace)"
-        - "Sport > Lista Eventi > Lista 3 (Sportzonline)"
-        - "Sport > Lista Eventi > Lista 4 (SportzX)"
-        - "Sport > Lista Eventi > Lista 5 (Futlibre)"
-        - "Sport > Lista Eventi > Lista 6 (Live Tv)"
-        - "Sport > Liste Canali > MPD (Nazioni)"
-        - "Sport > Liste Canali > MPD (All)"
-        - "Sport > Liste Canali > Sky (M3U8)"
-        - "Sport > Liste Canali > Lista Ace 1"
-        - "Sport > Liste Canali > Lista Ace 2"
-        - "Sport > Liste Canali > Free Live Sport"
-        - "Sport > Liste Canali > Mediahosting Channel"
-        - "Sport > Liste Canali > Lista 1 (Github 1)"
-        - "Sport > Liste Canali > Lista 2 (Github 2)"
-        - "Sport > Liste Canali > Lista 3 (Rocktalk)"
-        - "Sport > Liste Canali > Lista 4 (Partite)"
-        - "Sport > Liste Canali > Lista 5 (Sportsonline)"
-        - "Sport > Liste Canali > Lista 6 (Sports99)"
-        - "Sport > Liste Canali > Lista 7 (Rustinco Tv)"
-        - "Sport > Liste Canali > Lista 8 (Daddy)"
-        - "Sport > Roja Tube"
-        - "Sport > Sport Replay > Soccer Replay"
-        - "Sport > Sport Replay > Motor Sport Replay"
-        - "Sport > Sport Replay > NBA Replay"
-        - "Sport > Sport Replay > NFL Replay"
-        - "Sport > Sport Replay > MLB Replay"
-        - "Sport > Sport Replay > UFC Replay"
-        - "Sport > Sport Replay > FEDERMOTOTV"
-        - "Live > Italy DVB"
-        - "Live > Italy Regionals"
-        - "Live > Italy Sprts"
-        - "Live > Ita Daddy"
-        - "Live > Ita Estero (Vpn CH)"
-        - "Live > Europe Tv"
-        - "Live > Internationals"
-        - "Live > World FTA"
-        - "Live > Mesiaset Play"
-        - "Live > Rakuten Tv"
-        - "Live > Samsung Tv Plus"
-        - "Live > LG Tv"
-        - "Live > Canali Tvtap (SD)"
-        - "Live > Mandra IPTV"
-        - "Live > Ace Search"
-        - "Live > News"
-        - "Live > World Webcam"
-        - "On Demand > Movie Club > Sala 1"
-        - "On Demand > Movie Club > Vod Iptv 1"
-        - "On Demand > Raiplay"
-        - "On Demand > MandraTube"
-        - "Radio > Nazionali"
-        - "Radio > Regionali"
-        - "Radio > Web Radio"
-        - "Radio > Radio Locale"
-    validations:
-      required: true
-  - type: dropdown
-    id: nazione
-    attributes:
-      label: Dettaglio Nazione
-      description: Solo per Sport > Liste Canali > MPD (Nazioni), altrimenti lascia vuoto
-      options:
-        - "Italy"
-        - "Australia"
-        - "Austria"
-        - "Brasile"
-        - "Canada"
-        - "Cechia"
-        - "Colombia"
-        - "Croatia"
-        - "France"
-        - "Germny"
-        - "Greece"
-        - "Hungary"
-        - "Lituania"
-        - "Mexico"
-        - "Nederlan"
-        - "New Zeland"
-        - "Poland"
-        - "Portugal"
-        - "Serbia"
-        - "Spain"
-        - "Sweeden"
-        - "Swiss"
-        - "South Corea"
-        - "Ukraina"
-        - "United Arab Emirate"
-        - "United Kindom"
-        - "Usa"
-    validations:
-      required: false
-  - type: dropdown
-    id: problema
-    attributes:
-      label: Tipo di Problema
-      options:
-        - "INTERA sezione offline (NON singolo link)"
-    validations:
-      required: true
-  - type: dropdown
-    id: piattaforma
-    attributes:
-      label: Dispositivo / Piattaforma
-      options:
-        - "Android Tv/Chiavette/Box"
-        - "Fire Tv Stick/Fire Cube Tv"
-        - "Pc Windows/Mac/Linux"
-        - "Smartphone-Tablet Android / iPhone-iPad"
-        - "RPI-Pc LibreElec"
-    validations:
-      required: true
-  - type: checkboxes
-    id: conferma
-    attributes:
-      label: Conferma
-      options:
-        - label: Dichiaro che la segnalazione riguarda l'INTERA sezione e non solo alcuni link
-          required: true
+name: Gestione segnalazioni
+
+on:
+  issues:
+    types: [opened, closed]
+
+permissions:
+  issues: write
+
+jobs:
+  gestisci:
+    runs-on: ubuntu-latest
+    if: github.event.action == 'opened' && contains(github.event.issue.body, '### Sezione')
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = issue.body || '';
+
+            function campo(nome) {
+              const re = new RegExp('###\\s+' + nome + '[^\\n]*\\n+([\\s\\S]*?)(?=\\n###|$)');
+              const m = body.match(re);
+              if (!m) return '';
+              const v = m[1].trim();
+              return v === '_No response_' ? '' : v;
+            }
+
+            const sezione = campo('Sezione');
+            // La nazione vale solo per MPD (Nazioni): negli altri casi si ignora,
+            // cosi una scelta per sbaglio non cambia il titolo e il controllo doppioni.
+            const SEZIONE_NAZIONI = 'Sport > Liste Canali > MPD (Nazioni)';
+            const nazione = sezione === SEZIONE_NAZIONI ? campo('Dettaglio Nazione') : '';
+            if (!sezione) return;
+
+            const etichette = [
+              ['sezione non funzionante', 'd73a4a'],
+              ['duplicata', 'cfd3d7'],
+              ['in lavorazione', '0288d1'],
+              ['dns non conformi', 'fbca04'],
+            ];
+            for (const [name, color] of etichette) {
+              try {
+                await github.rest.issues.getLabel({
+                  owner: context.repo.owner, repo: context.repo.repo, name,
+                });
+              } catch (e) {
+                await github.rest.issues.createLabel({
+                  owner: context.repo.owner, repo: context.repo.repo, name, color,
+                });
+              }
+            }
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              labels: ['sezione non funzionante'],
+            });
+
+            // DNS obbligatori: la segnalazione resta aperta solo se i DNS dichiarati sono quelli
+            // suggeriti dalla wiki (Cloudflare o OpenDNS). Con qualsiasi altro DNS, compresi
+            // quelli del provider, viene chiusa subito spiegando il motivo.
+            // Le issue senza il campo DNS (modulo vecchio) non vengono controllate.
+            if (/###\s+DNS 1/.test(body)) {
+              const dnsDichiarati = (campo('DNS 1') + ' ' + campo('DNS 2')).toLowerCase();
+              const SUGGERITI = /cloudflare|opendns|cisco|\b1\.1\.1\.1\b|\b1\.0\.0\.1\b|\b208\.67\.222\.222\b|\b208\.67\.220\.220\b/;
+              if (!SUGGERITI.test(dnsDichiarati)) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  body: 'Segnalazione chiusa automaticamente: i DNS indicati non sono quelli suggeriti dalla wiki (Cloudflare o OpenDNS). Con i DNS del proprio operatore alcuni siti risultano bloccati, e una sezione puo sembrare non funzionante anche se l\'addon funziona.\n\nImposta i DNS suggeriti seguendo la guida DNS della wiki, menu Guide, voce DNS. Poi rifai il test su https://dnsleaktest.com con Extended test: deve comparire il nome dei DNS che hai impostato. Se dopo il cambio la sezione continua a non funzionare, apri una nuova segnalazione con i nuovi DNS.',
+                });
+                await github.rest.issues.addLabels({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  labels: ['dns non conformi'],
+                });
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  title: `[Segnalazione] ${sezione}`,
+                  state: 'closed',
+                  state_reason: 'not_planned',
+                });
+                return;
+              }
+            }
+
+            const chiave = nazione ? `${sezione} > ${nazione}` : sezione;
+            const titolo = `[Segnalazione] ${chiave}`;
+
+            const aperte = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'all',
+              labels: 'sezione non funzionante',
+              per_page: 100,
+            });
+
+            // Contano le aperte e quelle Offline (chiuse come not planned, non dal bot).
+            const attiva = i => i.state === 'open' || (i.state_reason === 'not_planned' &&
+              !i.labels.some(l => l.name === 'duplicata' || l.name === 'dns non conformi'));
+            const doppia = aperte.find(i => i.number !== issue.number && i.title === titolo && attiva(i));
+
+            if (doppia) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body: `Segnalazione chiusa automaticamente perche doppia: la sezione ${chiave} e gia segnalata in #${doppia.number}. Per gli aggiornamenti segui quella segnalazione.`,
+              });
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                labels: ['duplicata'],
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                title: titolo,
+                state: 'closed',
+                state_reason: 'not_planned',
+              });
+              return;
+            }
+
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              title: titolo,
+            });
+
+  # Solo chi gestisce il repo puo mettere una sezione Offline: se chi ha segnalato
+  # chiude la propria issue come not planned, viene registrata come completata.
+  controlla-chiusura:
+    runs-on: ubuntu-latest
+    if: github.event.action == 'closed' && github.event.issue.state_reason == 'not_planned'
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const repo = { owner: context.repo.owner, repo: context.repo.repo };
+            const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
+              ...repo, username: context.payload.sender.login,
+            });
+            if (['admin', 'maintain', 'write', 'triage'].includes(data.role_name)) return;
+            const issue = { ...repo, issue_number: context.payload.issue.number };
+            await github.rest.issues.update({ ...issue, state: 'open' });
+            await github.rest.issues.update({ ...issue, state: 'closed', state_reason: 'completed' });
