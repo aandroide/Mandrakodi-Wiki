@@ -149,7 +149,7 @@ body:
     attributes:
       label: Tipo di Problema
       options:
-        - "INTERA sezione offline (NON singolo link)"
+        - "INTERA sezione non funzionante (NON singolo link)"
     validations:
       required: true
   - type: dropdown

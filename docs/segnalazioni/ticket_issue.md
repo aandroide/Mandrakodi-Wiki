@@ -16,6 +16,7 @@ title: Segnalazioni
 - La segnalazione resta associata al proprio nome utente GitHub, che compare nella colonna "Segnalato da".
     - Eventuali segnalazioni gia presenti non vengono registrate di nuovo: la segnalazione doppia viene chiusa in automatico.
     - Dopo l'invio, ricaricare questa pagina per vedere la segnalazione nella tabella "Segnalazioni Attive".
+    - Stati: **In attesa** appena aperta, **In lavorazione** quando viene presa in carico, **Offline** se la fonte risulta chiusa o non gestibile dall'addon. Le segnalazioni risolte spariscono dall'elenco.
 
 <style>
   .ticket-container { max-width: 800px; margin: 0 auto; font-family: Arial, sans-serif; color: #fff; }
@@ -102,6 +103,17 @@ title: Segnalazioni
       .replace(/"/g, "&quot;");
   }
 
+  function haEtichetta(i, nome) {
+    return (i.labels || []).some(function(l) { return l.name === nome; });
+  }
+
+  // Offline: chiusa a mano con "Close as not planned". Le doppie e quelle con DNS non conformi
+  // sono chiuse allo stesso modo dal bot, quindi si escludono.
+  function isOffline(i) {
+    return i.state === "closed" && i.state_reason === "not_planned" &&
+      !haEtichetta(i, "duplicata") && !haEtichetta(i, "dns non conformi");
+  }
+
   function init() {
     document.getElementById("btn-refresh-list").addEventListener("click", loadReports);
     loadReports();
@@ -115,30 +127,39 @@ title: Segnalazioni
       btnRefresh.textContent = "Aggiornamento...";
     }
 
-    var api = "https://api.github.com/repos/" + REPO + "/issues?state=open&per_page=100&labels=" +
+    var api = "https://api.github.com/repos/" + REPO + "/issues?state=all&per_page=100&labels=" +
       encodeURIComponent("sezione non funzionante");
 
-    fetch(api, { cache: "no-cache", headers: { "Accept": "application/vnd.github+json" } })
-      .then(function(res) { return res.json(); })
+    // GitHub restituisce al massimo 100 segnalazioni per pagina: si leggono tutte, comprese le chiuse.
+    function leggiPagina(n, finora) {
+      return fetch(api + "&page=" + n, { cache: "no-cache", headers: { "Accept": "application/vnd.github+json" } })
+        .then(function(res) { return res.json(); })
+        .then(function(list) {
+          if (!Array.isArray(list)) return list;
+          var tutte = finora.concat(list);
+          return list.length === 100 && n < 10 ? leggiPagina(n + 1, tutte) : tutte;
+        });
+    }
+
+    leggiPagina(1, [])
       .then(function(list) {
         if (!Array.isArray(list)) {
           renderReportsError();
           return;
         }
         var items = list
-          .filter(function(i) { return !i.pull_request; })
+          .filter(function(i) { return !i.pull_request && (i.state === "open" || isOffline(i)); })
           .map(function(i) {
             var t = (i.title || "").replace(/^\[Segnalazione\]\s*/, "");
             var parts = t.split(" > ");
-            var inLavorazione = (i.labels || []).some(function(l) { return l.name === "in lavorazione"; });
             return {
               data: new Date(i.created_at).toLocaleDateString("it-IT"),
               sezione: parts.slice(0, 2).join(" > "),
               contenuto: parts.slice(2).join(" > ") || parts[1] || "",
-              problema: "INTERA sezione offline",
+              problema: "INTERA sezione non funzionante",
               utente: (i.user && i.user.login) || "",
               link: i.html_url || "",
-              stato: inLavorazione ? "In lavorazione" : "Offline"
+              stato: isOffline(i) ? "Offline" : haEtichetta(i, "in lavorazione") ? "In lavorazione" : "In attesa"
             };
           });
         renderReports(items);
