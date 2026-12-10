@@ -115,16 +115,28 @@ title: Segnalazioni
       btnRefresh.textContent = "Aggiornamento...";
     }
 
-    var api = "https://api.github.com/repos/" + REPO + "/issues?state=open&per_page=100&labels=" +
+    var base = "https://api.github.com/";
+    var aperte = base + "repos/" + REPO + "/issues?state=open&per_page=100&labels=" +
       encodeURIComponent("sezione non funzionante");
+    // Offline: segnalazioni chiuse a mano con "Close as not planned" (fonte chiusa o non gestibile).
+    // Le doppie e quelle con DNS non conformi, chiuse dal bot, restano escluse.
+    var offline = base + "search/issues?per_page=100&q=" + encodeURIComponent(
+      'repo:' + REPO + ' is:issue is:closed reason:"not planned" label:"sezione non funzionante"' +
+      ' -label:duplicata -label:"dns non conformi"');
 
-    fetch(api, { cache: "no-cache", headers: { "Accept": "application/vnd.github+json" } })
-      .then(function(res) { return res.json(); })
-      .then(function(list) {
-        if (!Array.isArray(list)) {
+    function leggi(url) {
+      return fetch(url, { cache: "no-cache", headers: { "Accept": "application/vnd.github+json" } })
+        .then(function(res) { return res.json(); });
+    }
+
+    Promise.all([leggi(aperte), leggi(offline)])
+      .then(function(risposte) {
+        var chiuse = risposte[1] && risposte[1].items;
+        if (!Array.isArray(risposte[0]) || !Array.isArray(chiuse)) {
           renderReportsError();
           return;
         }
+        var list = risposte[0].concat(chiuse);
         var items = list
           .filter(function(i) { return !i.pull_request; })
           .map(function(i) {
@@ -135,10 +147,10 @@ title: Segnalazioni
               data: new Date(i.created_at).toLocaleDateString("it-IT"),
               sezione: parts.slice(0, 2).join(" > "),
               contenuto: parts.slice(2).join(" > ") || parts[1] || "",
-              problema: "INTERA sezione offline",
+              problema: "INTERA sezione non funzionante",
               utente: (i.user && i.user.login) || "",
               link: i.html_url || "",
-              stato: inLavorazione ? "In lavorazione" : "Offline"
+              stato: i.state === "closed" ? "Offline" : inLavorazione ? "In lavorazione" : "In attesa"
             };
           });
         renderReports(items);
