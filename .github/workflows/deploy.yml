@@ -3,6 +3,10 @@ on:
   push:
     branches:
       - main
+      - prova_androide # solo prova: non pubblica il sito
+  schedule:
+    - cron: '17 4 * * 1' # ogni lunedì aggiorna Kodi_Offline
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -25,4 +29,21 @@ jobs:
           restore-keys: |
             mkdocs-material-
       - run: pip install mkdocs-material
+      # Se il mirror è down tiene gli zip già pubblicati, invece di toglierli dal sito
+      - name: Dipendenze Kodi_Offline
+        run: |
+          if ! python3 .github/scripts/kodi_offline.py docs/Kodi_Offline; then
+            echo "::warning::Mirror non disponibile, riuso gli zip già pubblicati"
+            rm -rf docs/Kodi_Offline
+            git fetch --depth 1 origin gh-pages
+            git archive FETCH_HEAD Kodi_Offline | tar -x -C docs || echo "::warning::Nessuno zip già pubblicato"
+          fi
       - run: mkdocs gh-deploy --force
+        if: github.ref == 'refs/heads/main'
+      - run: mkdocs build
+        if: github.ref != 'refs/heads/main'
+      - uses: actions/upload-artifact@v4
+        if: github.ref != 'refs/heads/main'
+        with:
+          name: sito-di-prova
+          path: site
