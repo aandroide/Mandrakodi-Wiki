@@ -10,7 +10,7 @@
 !!! success "Impostazioni kodi e DNS"
     **Setup**  vari per Kodi e dispositivo
 
-[:material-book-open-page-variant: Impostazioni Kodi](kodi_settings.md){.md-button .md-button--primary}	[:material-book-open-page-variant: DNS](dns.md){ .md-button .md-button--primary } <br>
+[:material-book-open-page-variant: Impostazioni Kodi](kodi_settings.md){.md-button .md-button--primary}	[:material-book-open-page-variant: DNS](dns.md){ .md-button .md-button--primary }	[:material-book-open-page-variant: Server Kodi down](kodi_offline.md){ .md-button .md-button--primary } <br>
 
 ------
 
