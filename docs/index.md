@@ -1,10 +1,126 @@
-# **Benvenuti nella Wiki ufficiale di MandraKodi**
+# **Benvenuti nella Wiki ufficiale di <span class="natale-wordmark">MandraKodi<span class="natale-cappello" aria-hidden="true"><span class="natale-pompon"></span></span></span>**
+
+<!-- Natale: esclusivamente nella Home, fino al 6 gennaio 2027 incluso. -->
+<div id="natale-neve" class="natale-neve" aria-hidden="true">
+  <span class="natale-fiocco" style="left:4%;top:8%;font-size:12px;animation-duration:17s;animation-delay:-4s"><i></i></span>
+  <span class="natale-fiocco" style="left:13%;top:56%;font-size:17px;animation-duration:21s;animation-delay:-12s"><i></i></span>
+  <span class="natale-fiocco" style="left:22%;top:18%;font-size:13px;animation-duration:16s;animation-delay:-7s"><i></i></span>
+  <span class="natale-fiocco" style="left:30%;top:70%;font-size:19px;animation-duration:23s;animation-delay:-19s"><i></i></span>
+  <span class="natale-fiocco" style="left:39%;top:40%;font-size:12px;animation-duration:20s;animation-delay:-9s"><i></i></span>
+  <span class="natale-fiocco" style="left:47%;top:5%;font-size:16px;animation-duration:19s;animation-delay:-3s"><i></i></span>
+  <span class="natale-fiocco" style="left:55%;top:78%;font-size:13px;animation-duration:24s;animation-delay:-15s"><i></i></span>
+  <span class="natale-fiocco" style="left:65%;top:28%;font-size:18px;animation-duration:18s;animation-delay:-7s"><i></i></span>
+  <span class="natale-fiocco" style="left:73%;top:58%;font-size:14px;animation-duration:22s;animation-delay:-14s"><i></i></span>
+  <span class="natale-fiocco" style="left:81%;top:12%;font-size:12px;animation-duration:17s;animation-delay:-2s"><i></i></span>
+  <span class="natale-fiocco" style="left:90%;top:69%;font-size:19px;animation-duration:23s;animation-delay:-18s"><i></i></span>
+  <span class="natale-fiocco" style="left:96%;top:35%;font-size:13px;animation-duration:21s;animation-delay:-8s"><i></i></span>
+</div>
+
+<script>
+(function () {
+  var livello = document.getElementById("natale-neve");
+  if (!livello) return;
+  var cappello = document.querySelector(".natale-cappello");
+  // 7 gennaio 2027, ore 00:00 in Italia (CET, UTC+1).
+  var scadenza = Date.UTC(2027, 0, 6, 23);
+  var timer;
+
+  function aggiornaNatale() {
+    clearTimeout(timer);
+    var restante = scadenza - new Date().getTime();
+    if (restante > 0) {
+      livello.classList.add("natale-attiva");
+      if (cappello) cappello.classList.add("natale-attiva");
+      timer = setTimeout(aggiornaNatale, Math.min(restante, 2147483647));
+    } else {
+      livello.classList.remove("natale-attiva");
+      if (cappello) cappello.classList.remove("natale-attiva");
+    }
+    if (document.hidden) livello.classList.add("natale-pausa");
+    else livello.classList.remove("natale-pausa");
+  }
+
+  aggiornaNatale();
+  document.addEventListener("visibilitychange", aggiornaNatale);
+  window.addEventListener("pageshow", aggiornaNatale);
+})();
+</script>
 
 ![icon](images/icon.gif)
 
 
 
 <style>
+/* Natale: cappello statico e neve automatica nella sola Home, fino al 6 gennaio incluso. */
+.natale-wordmark { display: inline-block; white-space: nowrap; }
+.natale-cappello {
+  position: relative; display: none; width: 43px; height: 36px;
+  margin-left: 4px; vertical-align: middle; transform: rotate(12deg);
+  pointer-events: none;
+}
+.natale-cappello.natale-attiva { display: inline-block; }
+.natale-cappello::before {
+  content: ""; position: absolute; left: 7px; top: 0; width: 0; height: 0;
+  border-left: 16px solid transparent; border-right: 14px solid transparent;
+  border-bottom: 28px solid #c71d35; transform: rotate(-17deg);
+  transform-origin: 50% 100%;
+}
+.natale-cappello::after {
+  content: ""; position: absolute; left: 2px; top: 24px; width: 40px;
+  height: 10px; box-sizing: border-box; border: 1px solid #aeb8c2;
+  border-radius: 6px; background: #fff;
+}
+.natale-pompon {
+  position: absolute; left: 10px; top: -1px; width: 12px; height: 12px;
+  box-sizing: border-box; border: 1px solid #aeb8c2; border-radius: 50%;
+  background: #fff; z-index: 1;
+}
+/* Neve su tutta la Home: nessuna libreria esterna o canvas.
+   Sui browser senza supporto per pointer-events non si mostra l'overlay. */
+.natale-neve {
+  display: none; position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+  overflow: hidden; pointer-events: none; z-index: 20;
+}
+@supports (pointer-events: none) {
+  .natale-neve.natale-attiva { display: block; }
+}
+.natale-fiocco {
+  position: absolute; display: block; width: 1em; height: 1em; opacity: .85;
+  pointer-events: none;
+}
+.natale-fiocco::before, .natale-fiocco::after, .natale-fiocco i {
+  content: ""; position: absolute; top: 0; left: 44%; width: 12%; height: 100%;
+  background: #fff; border-radius: 1px; box-shadow: 0 0 1px 1px #8ea8c3;
+  transform-origin: 50% 50%;
+}
+.natale-fiocco::after { transform: rotate(60deg); }
+.natale-fiocco i { transform: rotate(-60deg); }
+[data-md-color-scheme="slate"] .natale-fiocco::before,
+[data-md-color-scheme="slate"] .natale-fiocco::after,
+[data-md-color-scheme="slate"] .natale-fiocco i { box-shadow: 0 0 1px #455b79; }
+@media (prefers-reduced-motion: no-preference) {
+  .natale-neve.natale-attiva .natale-fiocco {
+    top: -1.5em !important; animation-name: natale-neve-leggera;
+    animation-timing-function: linear; animation-iteration-count: infinite;
+  }
+  @keyframes natale-neve-leggera {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(24px, calc(100vh + 36px)) rotate(90deg); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .natale-fiocco { animation: none !important; } }
+.natale-pausa .natale-fiocco { animation-play-state: paused !important; }
+@media (max-width: 680px) {
+  .natale-fiocco:nth-child(n+7) { display: none; }
+  .natale-fiocco:nth-child(1) { left: 5% !important; }
+  .natale-fiocco:nth-child(2) { left: 21% !important; }
+  .natale-fiocco:nth-child(3) { left: 37% !important; }
+  .natale-fiocco:nth-child(4) { left: 53% !important; }
+  .natale-fiocco:nth-child(5) { left: 69% !important; }
+  .natale-fiocco:nth-child(6) { left: 85% !important; }
+}
+/* Fine decorazione natalizia. */
+
 .cal-bar {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   margin: 15px 0;
@@ -160,7 +276,7 @@
 !!! tip "MandraKodi"
     MandraKodi è un addon che sfrutta dei BOT automatizzati per recuperare, in rete, link di flussi streaming da visualizzare con il player di Kodi e/o con un player esterno. <br>I BOT, per il recupero dei dati, utilizzano la tecnica del Web Scraping (estrazione di dati da un sito webper mezzo di programmi software che simulano la navigazione umana)
 
-!!! warning "Qualità e stabilità"
+!!! danger "Qualità e stabilità"
     La qualità è la stabilità di questi link dipendono esclusivamente dal server che li trasmette.  <br>Molti server (soprattutto quelli che trasmettono eventi live sul web), quando le richieste aumentano, *abbassano la qualità* per *guadagnare sulla stabilità*. <br>Altri, invece, **raggiunta una soglia di banda**, cominciano a dare **problemi di blocchi continui** (il server non riesce a trasmettere la quantità necessaria di “informazioni” per permettere una visione fluida)
 
 ------

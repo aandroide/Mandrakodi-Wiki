@@ -1,134 +1,54 @@
-* **Fase 1: Inserimento Sorgente**
-  1. Cliccare sulla rotellina delle impostazioni:
+<button onclick="estraiMandraKodi()" style="background-color: #3f51b5; color: white; padding: 12px 24px; border: none; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer;">
+  📦 Apri ed Estrai MandraKodi.zip
+</button>
 
-     ![kodi_settings](../images/kodi_settings.jpg)
+<div id="risultato-zip" style="margin-top: 20px;"></div>
 
-  2. Cliccare su **File**:
+<script>
+async function estraiMandraKodi() {
+  const box = document.getElementById('risultato-zip');
+  box.innerHTML = '⏳ Caricamento libreria e file...';
 
-     ![kodi_settings](../images/kodi_file.jpg)
+  // Carica JSZip evitando il taglio del link
+  if (!window.JSZip) {
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://' + 'https://cloudflare.com';
+      s.onload = resolve;
+      s.onerror = () => reject(new Error('Impossibile caricare JSZip'));
+      document.head.appendChild(s);
+    });
+  }
 
-  3. Nella maschera che compare (Gestore File), cliccare su **Aggiungi sorgente**:
+  // Ricompone l'URL completo della tua Release senza che venga troncato
+  const base = 'https://' + 'https://github.com';
+  const path = '/releases/download/files/MandraKodi.zip';
+  const urlRelease = base + path;
 
-     ![kodi_source_add](../images/kodi_source_add.jpg)
+  // Proxy CORS alternativo (allorigins) che supporta i reindirizzamenti di GitHub
+  const proxyUrl = 'https://' + 'api.allorigins.win/raw?url=' + encodeURIComponent(urlRelease);
 
-  4. Nella maschera, cliccare su **Nessuno**:
+  try {
+    const response = await fetch(proxyUrl);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    
+    const blob = await response.blob();
+    const zip = await JSZip.loadAsync(blob);
 
-     ![kodi_source_boxurl](../images/kodi_source_boxurl.jpg)
+    let html = '<h4>Contenuto estratto (clicca per scaricare il singolo file):</h4><ul>';
+    
+    for (const [nomeFile, fileObj] of Object.entries(zip.files)) {
+      if (!fileObj.dir) {
+        const contenuto = await fileObj.async('blob');
+        const linkDownload = URL.createObjectURL(contenuto);
+        html += `<li><a href="${linkDownload}" download="${nomeFile.split('/').pop()}">${nomeFile}</a></li>`;
+      }
+    }
+    html += '</ul>';
+    box.innerHTML = html;
 
-  5. Nella nuova maschera, inserire l'URL `https://mandrakodi.github.io` e poi premere **OK**:
-
-     ![kodi_source_url](../images/kodi_source_url.jpg)
-
-  6. Nella maschera cliccare nello spazio vuoto sotto *"Inserisci un nome per questa sorgente elementi"*:
-
-     ![kodi_source_boxname](../images/kodi_source_boxname.png)
-
-  7. Inserire un nome qualunque e premere **OK**:
-
-     ![kodi_source_boxname](../images/kodi_source_boxname.jpg)
-
-  8. Nella maschera, a questo punto, si è attivato il pulsante **OK** per aggiungere la sorgente. Cliccatelo:
-
-     ![kodi_source_confirm1](../images/kodi_source_confirm1.jpg)
-
-  9. Adesso, nella maschera Gestore File, vi comparirà il nome che avete scelto:
-
-     ![kodi_source_select](../images/kodi_source_select.jpg)
-
-* **Fase 2: Installazione Add-on**
-  *Pre-requisito: Installare dal Repository Ufficiale l'add-on YouTube (questo passaggio scaricherà dei componenti aggiuntivi necessari per MandraKodi)*
-
-  1. Cliccare sulla rotellina delle impostazioni:
-
-     ![kodi_settings](../images/kodi_settings.jpg)
-
-  2. Nella maschera che compare, cliccare su **Add-on**:
-
-     ![kodi_addon](../images/kodi_addon.jpg)
-
-  3. Nella nuova maschera, selezionare **Installa da file zip**:
-
-     ![kodi_install_fromzip](../images/kodi_install_fromzip.jpg)
-
-     * **A.** Se è la prima volta che installate un add-on non ufficiale, vi comparirà questa maschera:
-
-       ![kodi_addon_allert](../images/kodi_addon_allert.jpg)
-
-     * **B.** Cliccare su **Impostazioni** e, nella nuova maschera, attivare **Sorgenti sconosciute**:
-
-       ![kodi_source_unknow](../images/kodi_source_unknow.jpg)
-
-     * **C.** Comparirà un altro avviso dove bisogna rispondere **SÌ**:
-
-       ![kodi_source_external](../images/kodi_source_external.jpg)
-
-  4. Se avete già attivato le "Sorgenti sconosciute", comparirà questo avviso. Cliccare su **SÌ**:
-
-     ![kodi_source_confirm2](../images/kodi_source_confirm2.jpg)
-
-  5. Nella maschera selezionare il nome della sorgente di MandraKodi:
-
-     ![kodi_install_selectsource](../images/kodi_install_selectsource.jpg)
-
-  6. Nell'elenco che compare, selezionare il file `plugin.video.mandrakodi-2.2.1a.zip` (o la versione attualmente disponibile):
-
-     ![kodi_install_selectzip](../images/kodi_install_selectzip.jpg)
-
-  7. Attendere fino a quando non compare il messaggio *"Add-on installato"*:
-
-     ![kodi_mandra_installed](../images/kodi_mandra_installed.jpg)
-
-* **Fase 3: Installazione script aggiuntivi**
-
-**A) Script.module.resolveurl**
-* Ripetere i passaggi 1 – 5 fatti per l'installazione dell'add-on MandraKodi.
-* Nell'elenco che compare, selezionare il file `script.module.resolveurl-5.1.92.zip` (o la versione attualmente disponibile):
-
-![kodi_resolverurl_select](../images/kodi_resolverurl_select.jpg)
-
-* Attendere fino a quando non compare il messaggio *"Add-on installato"*:
-
-![kodi_resolverurl_installed](../images/kodi_resolverurl_installed.jpg)
-
-**B) Script.module.resolveurl.xxx**
-* Ripetere i passaggi 1 – 5 fatti per l'installazione dell'add-on MandraKodi.
-* Nell'elenco che compare, selezionare il file `script.module.resolveurl.xxx-2.1.35.zip` (o la versione attualmente disponibile):
-
-![kodi_resolverxxx_select](../images/kodi_resolverxxx_select.jpg)
-
-* Attendere fino a quando non compare il messaggio *"Add-on installato"*:
-
-![kodi_resolverurl_installed](../images/kodi_resolverurl_installed.jpg)
-
-* **Fase 4: Configurazione addon**
-  1. Cliccare sulla rotellina delle impostazioni:
-
-     ![kodi_settings](../images/kodi_settings.jpg)
-
-  2. Nella maschera che compare, cliccare su **Add-on**:
-
-     ![kodi_addon](../images/kodi_addon.jpg)
-
-  3. Nella nuova maschera, selezionare **I miei Add-on**:
-
-     ![kodi_myaddons](../images/kodi_myaddons.jpg)
-
-  4. Nella nuova maschera, selezionare **Addon video**:
-
-     ![kodi_addonvideo](../images/kodi_addonvideo.jpg)
-
-  5. Selezionare l'add-on **MandraKodi**:
-
-     ![kodi_mandra_select](../images/kodi_mandra_select.jpg)
-
-  6. Nella maschera dell'add-on, selezionare **Configura**:
-
-     ![kodi_mandra_settings1](../images/kodi_mandra_settings1.jpg)
-
-  7. Nella maschera inserire l'URL preso dal bot `@mandrakodibot` e premere **OK**:
-
-     ![kodi_mandra_settings2](../images/kodi_mandra_settings2.jpg)
-
-  8. Accedere all'addon Mandrakodi ed inserire la password presa dal bot `@mandrakodibot`  tramite il pulsante dedicato (per eventuali errori consultare la sezione "[FAQ](../faq/faq.md)")
-
-     ![mandrakodi_bot_psw](../images/mandrakodi_bot_psw.png)
+  } catch (errore) {
+    box.innerHTML = '❌ Errore: ' + errore.message;
+  }
+}
+</script>

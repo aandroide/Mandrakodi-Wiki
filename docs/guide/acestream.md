@@ -5,12 +5,12 @@
 !!! tip "Ace, flussi P2P ad alta qualità"
     Sono link che sfruttano un protocollo basato sulla condivisione di flussi streaming tramite rete **p2p** (peer to peer) creando interconnessioni dirette tra più utenti senza transitare per un server/sito, proprio come con i famosi  eMule/Torrent<br>Questo significa che “chi guarda in streaming, trasmette anche agli altri utenti, ovvero *più utenti guardano e condividono a loro volta con altri interconnessi*, *meno blocchi ci sono durante la visione*”: **questo avviene esclusivamente se sul proprio router viene aperta la porta 8621 Udp**
 
-!!! warning "Lingua contenuti"
+!!! danger "Lingua contenuti"
     I link Ace sono **praticamente totalmente stranieri**, in quanto in Italia - salvo rarissime occasioni - poco utilizzati per *mancanza della cultura* di condivisione alla base di tutti i sistemi P2P 
 
 ------
 
-!!! important "Fase 1 - Installazione"
+!!! success "Fase 1 - Installazione"
     **Installare** sul proprio dispositivo  
 
 ??? info "Acestream per Windows"
@@ -171,7 +171,7 @@
 
 ------
 
-!!! important "Fase 2 - Player interno Kodi / Player esterno (es. Vlc, Mx Player)"
+!!! success "Fase 2 - Player interno Kodi / Player esterno (es. Vlc, Mx Player)"
     - "**ENGINE**":   sfrutta motore di Ace **rimanendo all'interno di Kodi**  usando il suo **player interno** <br>                           (richieste più risorse hardware, solo per device con 2Gb Ram)
     - "**DIRETTO**":   sfrutta motore di Ace ma **esce da Kodi** usando un **player esterno** (es. Vlc, Mx Player) <br>                           (richieste meno risorse hardware, per dispositivi con 1,5Gb Ram)  
 

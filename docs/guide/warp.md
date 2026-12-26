@@ -5,12 +5,12 @@
 !!! tip "WARP"
     I links con dicitura "**WARP**" *esigono* l'utilizzo di Software/App  <br>    - **Warp** è per *Pc Windows/macOS/Linux & Smartphone-Tablet Android/iOS* <a href="https://one.one.one.one/" target="_blank">(*si installa da qui*)</a> e **non richiede** alcuna configurazione, una volta avviato basta attivare il pulsante/cursore <br>    - **Wireguard/WG Tunnel** è per *Chiavette/Tv/Box/Firestick*, **necessita** del file ".conf" per funzionare correttamente (di seguito passaggi per configurazione e installazione) 
 
-!!! warning "Attenzione"
+!!! danger "Attenzione"
     File ".conf" è utilizzabile su *più dispositivi contemporaneamente* da stessa rete e tra reti diverse <br> **Sconsigliamo** di **condividere** il proprio file .conf **con più utenti**, ad esagerare finisce che Cloudlfare poi impone un   file diverso per ogni dispositivo e pure per ogni tipologia di rete....<br> N.B.: con Warp/Wireguard **la velocità si abbassa inevitabilmente**, con dispositivi poco performanti si consiglia di abbassare la risoluzione video  tramite "inputstream-adaptive" come da [impostazioni consigliate](../guide/kodi_settings.md#mpd)
 
 ------
 
-!!! important "Fase 1 - creare file configurazione per Wireguard/WG Tunnel"
+!!! success "Fase 1 - creare file configurazione per Wireguard/WG Tunnel"
     Creare file ".conf" **senza scadenza** da utilizzare in Wireguard/WG Tunnel su Chiavette/Tv/Box/Firestick
 
 ??? info "Web Config Generator + Web Convertitore per Wireguard/WG Tunnel"
@@ -27,7 +27,7 @@
 
 ------
 
-!!! important "Fase 2 - Wireguard/WG Tunnel per Chiavette/Tv/Box/Firestick"
+!!! success "Fase 2 - Wireguard/WG Tunnel per Chiavette/Tv/Box/Firestick"
     Play Store Chiavette/Tv/Box - Apk **Firestick** + File Manager
 
 ??? info "Wireguard/WG Tunnel + File Manager"
@@ -78,7 +78,7 @@
 
 ------
 
-!!! important "Fase 4 - Installare Wireguard/WG Tunnel su  Firestick"
+!!! success "Fase 4 - Installare Wireguard/WG Tunnel su  Firestick"
     **Installazione** Wireguard/WG Tunnel su **Firestick**
 
 ??? info "Wireguard/WG Tunnel su Firestick"
@@ -93,7 +93,7 @@
 
 ------
 
-!!! important " Fase 5 - Configurare Wireguard/WG Tunnel"
+!!! success " Fase 5 - Configurare Wireguard/WG Tunnel"
     **Impostare** Wireguard/WG Tunnel su Chiavette/Tv/Box/Firestick
 
 ??? info "Wireguard/WG Tunnel"

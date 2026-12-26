@@ -5,12 +5,12 @@
 !!! warning "Importante"
     Qualora Kodi fosse **pre installato** (es. da Store app del dispositivo) senza essere certi se installato con installer preso da proprio sito web, disinstallare e procedere seguendo istruzioni di seguito a seconda del Sistema Operativo 
 
-!!! tip "Attenzione"
+!!! danger "Attenzione"
     Per un pieno funzionamento di Kodi con tutte le sue dipendenze corrette, **scaricare Kodi dal proprio sito** per i vari Sistemi Operativi seguendo i passaggi sotto riportati
 
 ------
 
-!!! important "Fase 1 - Installazione Kodi"
+!!! success "Fase 1 - Installazione Kodi"
     **Installare** Kodi su Windows/maOS/Linux/Android/iOS/Chiavette/Tv/Box/Firestick
 
 ??? info "Kodi per Windows"
@@ -182,8 +182,8 @@
 
 ------
 
-!!! important "<span id="addon">Fase 2 - Installazione addon Mandrakodi</span>"    
-    <span id="addon"></span>Installare l'addon **Mandrakodi**
+!!! success "<span id="addon">Fase 2 - Installazione addon Mandrakodi</span>"
+    Installare l'addon **Mandrakodi**
 
 ??? info "Mandrakodi"
     **Guida Installazione**
@@ -319,7 +319,7 @@
     
          ![kodi_mandra_settings2](../images/kodi_mandra_settings2.jpg)
          
-      8. Nella maschera inserire la password presa dal bot `@mandrakodibot`  tramite il pulsante dedicato e premere **OK** <br> 
+      8. Nella maschera inserire la password presa dal bot `@mandrakodibot`  tramite il pulsante dedicato e premere **OK** <br>ATTENZIONE: la password è utilizzabile su più dispositivi anche contemporaneamente e su reti diverse, è **PERSONALE**  e qualunque uso inappropriato verrà sanzionato con l'espulsione dal gruppo<br>
 
      ![mandrakodi_bot_psw](../images/mandrakodi_bot_psw.png)<br> Per eventuali errori consultare la sezione "[FAQ](../faq/faq.md)"
      

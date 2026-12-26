@@ -2,7 +2,7 @@
 
 ------
 
-!!! warning "<span id="regole">Gruppo Telegram: regolamento</span>"
+!!! danger "<span id="regole">Gruppo Telegram: regolamento</span>"
 
     * In telegram impostare **nome profilo** (non monosillabi tipo "." e simili) e **foto profilo** (anche generica, *non monocromatica*) "*visibile a tutti*" nelle impostazioni della privacy
     * E' **vietato** *chiedere* **DOVE** vedere cosa, studiate l'addon e imparate le varie sezioni
@@ -15,27 +15,32 @@
     * *Chiunque* che **non si attiene alle regole**, verrà *espulso dal gruppo*<br>
     Si potrà rientrare, ma **dopo 3 espulsioni**, è automatico il **BAN**
 
-!!! tip "<span id="info">Gruppo Telegram: richiedere assistenza"
-     **Prima** di scrivere nel gruppo, **leggere** tutta la sezione [**guide**](../guide/tutorials/) e la sezione [**FAQ**](../faq/faq/). <br> Per segnalare eventuali errori o malfunzionamenti, è **obbligatorio indicare** quanto sotto richiesto.<br> **N.B.:** *Qualunque messaggio che non contenga queste informazioni* sarà **eliminato**, *chi persevera verrà *espulso dal gruppo<br> Si potrà rientrare, ma **dopo 3 espulsioni**, è automatico il **BAN**
+!!! success "<span id="info">Gruppo Telegram: richiedere assistenza</span>"
+     **Prima** di scrivere nel gruppo, **leggere** tutta la sezione [**guide**](../guide/tutorials/) e la sezione [**FAQ**](../faq/faq/). <br> Per segnalare eventuali errori o malfunzionamenti, è **obbligatorio indicare** quanto sotto richiesto.<br> **N.B.:** *Qualunque messaggio che non contenga queste informazioni* sarà **eliminato**, *chi persevera verrà espulso dal gruppo*<br> Si potrà rientrare, ma **dopo 3 espulsioni**, è automatico il **BAN**
 
-!!! tip "Come richiedere assistenza</span>"
+!!! warning "Come richiedere assistenza"
     **Informazioni obbligatorie** per una *corretta richiesta* di assistenza
 
 ??? info "Info obbligatorie per assistenza"
-    **Riportare in chat in unico messaggio**
-
-    * Sezione, sottosezione e link/canale non funzionante 
+    
+     **Riportare in chat in unico messaggio**
+        
+    **Problemi di [installazione](installazione/install.md#addon) o generici:**
+    
     * Dispositivo utilizzato, versione sistema operativo, [versione Kodi](https://campipaolo.github.io/Mandrakodi-Wiki/installazione/install/)
     * Gestore internet (Tim, Wind, Vodafone ecc.) fisso/mobile Wifi/Lan/Hotspot 
     * [Dns utilizzati](https://campipaolo.github.io/Mandrakodi-Wiki/guide/dns/), dove sono stati impostati (Device o Router)
     * Esito <a href="https://dnsleaktest.com" target="_blank">test dns</a>
-      Selezionare "**Extended test**" e attendere, deve segnare ISP con nome dei dns impostati
-
+      Selezionare "**Extended test**" e attendere, deve segnare ISP con nome dei dns impostati<br>
+      
+    Segnalazione **INTERA sezione non funzionante:**
+    <span style="display:block; margin-left:1em;">Compilare il modulo nella pagina [**Segnalazioni**](segnalazioni/ticket_issue.md).</span>
+	
 [:fontawesome-brands-telegram: Entra Nel Gruppo Telegram](https://t.me/mandrakodi_support){.md-button .md-button--primary}
 
 ------
 
-!!! important "<span id="log">Invio File Log</span>"
+!!! success "<span id="log">Invio File Log</span>"
     Qualora in chat venga richiesto di fornire un "**Log**" seguire le seguenti indicazioni  
 
 ??? info "Invio Log"

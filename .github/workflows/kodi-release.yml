@@ -1,0 +1,131 @@
+name: Sync Kodi Omega Dependencies to Release
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1" # Ogni lunedì alle 04:00 UTC
+
+permissions:
+  contents: write
+
+jobs:
+  sync-kodi-deps:
+    runs-on: ubuntu-latest
+    env:
+      MIRROR_BASE: https://mirrors.mit.edu/kodi/addons/omega
+      RELEASE_TAG: omega-deps
+      WORK_DIR: /tmp/kodi-sync
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download latest ZIPs from Kodi Omega mirror
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$WORK_DIR/out"
+
+          # Moduli Python, lingua e plugin (1 ZIP per add-on)
+          COMMON_ADDONS=(
+            "resource.language.it_it"
+            "script.module.certifi"
+            "script.module.chardet"
+            "script.module.idna"
+            "script.module.urllib3"
+            "script.module.requests"
+            "script.module.soupsieve"
+            "script.module.beautifulsoup4"
+            "script.module.kodi-six"
+            "script.module.six"
+            "script.module.dateutil"
+            "script.module.pytz"
+            "plugin.video.youtube"
+          )
+
+          # Add-on binari: pattern per includere Windows, macOS (osx/darwin) e Android armv7a/arm64
+          BINARY_PATTERNS=(
+            "inputstream.adaptive|windows|osx|darwin|android-armv7|android-aarch64|arm64"
+            "inputstream.ffmpegdirect|windows|osx|darwin|android-armv7|android-aarch64|arm64"
+          )
+
+          fetch_latest_zip() {
+            local addon="$1"
+            local filter_regex="$2"
+            local url="$MIRROR_BASE/$addon/"
+            local html
+
+            echo "Checking $url"
+            html=$(curl -fsSL "$url" || true)
+            if [[ -z "$html" ]]; then
+              echo "WARN: directory non trovata per $addon" >&2
+              return 0
+            fi
+
+            # Estrae i link .zip ordinati per versione (sort -V)
+            mapfile -t zips < <(
+              printf '%s\n' "$html" \
+                | grep -oE 'href="[^"]+\.zip"' \
+                | sed -E 's/^href="//;s/"$//' \
+                | grep -vE '^\./|^\.\./' \
+                | sort -u \
+                | sort -V
+            )
+
+            if [[ ${#zips[@]} -eq 0 ]]; then
+              echo "WARN: nessun .zip trovato per $addon" >&2
+              return 0
+            fi
+
+            if [[ -z "$filter_regex" ]]; then
+              local latest="${zips[-1]}"
+              curl -fsSL "$url$latest" -o "$WORK_DIR/out/$latest"
+              echo "Saved: $latest"
+            else
+              local matched=0
+              for z in "${zips[@]}"; do
+                if echo "$z" | grep -qiE "$filter_regex"; then
+                  curl -fsSL "$url$z" -o "$WORK_DIR/out/$z"
+                  echo "Saved binary: $z"
+                  matched=1
+                fi
+              done
+              if [[ "$matched" -eq 0 ]]; then
+                echo "WARN: nessun match binario per $addon ($filter_regex)" >&2
+              fi
+            fi
+          }
+
+          for addon in "${COMMON_ADDONS[@]}"; do
+            fetch_latest_zip "$addon" ""
+          done
+
+          for entry in "${BINARY_PATTERNS[@]}"; do
+            addon="${entry%%|*}"
+            regex="${entry#*|}"
+            fetch_latest_zip "$addon" "$regex"
+          done
+
+          ls -lh "$WORK_DIR/out"
+
+      - name: Ensure Release exists and upload ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=("$WORK_DIR/out/"*.zip)
+
+          if [[ ${#files[@]} -eq 0 ]]; then
+            echo "Nessun file .zip scaricato, annullo upload."
+            exit 1
+          fi
+
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" \
+              --title "Kodi Omega Dependencies" \
+              --notes "Pacchetti sincronizzati automaticamente da mirrors.mit.edu/kodi/addons/omega/"
+          fi
+
+          gh release upload "$RELEASE_TAG" "${files[@]}" --clobber

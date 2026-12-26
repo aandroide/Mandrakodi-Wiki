@@ -92,7 +92,7 @@ jobs:
             const chiave = nazione ? `${sezione} > ${nazione}` : sezione;
             const titolo = `[Segnalazione] ${chiave}`;
 
-            const tutte = await github.paginate(github.rest.issues.listForRepo, {
+            const aperte = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               state: 'all',
@@ -100,19 +100,17 @@ jobs:
               per_page: 100,
             });
 
-            // Conta come gia segnalata una sezione ancora aperta oppure segnata Offline.
-            const offline = i => i.state === 'closed' && i.state_reason === 'not_planned' &&
-              !i.labels.some(l => l.name === 'duplicata' || l.name === 'dns non conformi');
-
-            const doppia = tutte.find(i => i.number !== issue.number && i.title === titolo &&
-              (i.state === 'open' || offline(i)));
+            // Contano le aperte e quelle Offline (chiuse come not planned, non dal bot).
+            const attiva = i => i.state === 'open' || (i.state_reason === 'not_planned' &&
+              !i.labels.some(l => l.name === 'duplicata' || l.name === 'dns non conformi'));
+            const doppia = aperte.find(i => i.number !== issue.number && i.title === titolo && attiva(i));
 
             if (doppia) {
               await github.rest.issues.createComment({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: issue.number,
-                body: `Segnalazione chiusa automaticamente perche doppia: la sezione ${chiave} e gia segnalata in #${doppia.number}, ${doppia.state === 'open' ? 'ancora aperta' : 'che risulta Offline'}. Per gli aggiornamenti segui quella segnalazione.`,
+                body: `Segnalazione chiusa automaticamente perche doppia: la sezione ${chiave} e gia segnalata in #${doppia.number}. Per gli aggiornamenti segui quella segnalazione.`,
               });
               await github.rest.issues.addLabels({
                 owner: context.repo.owner,
@@ -138,25 +136,20 @@ jobs:
               title: titolo,
             });
 
-  # Offline lo decide solo chi gestisce la wiki: se chi ha segnalato chiude la propria
-  # segnalazione come "not planned", viene registrata come risolta ("completed").
-  chiusa_da_chi_segnala:
+  # Solo chi gestisce il repo puo mettere una sezione Offline: se chi ha segnalato
+  # chiude la propria issue come not planned, viene registrata come completata.
+  controlla-chiusura:
     runs-on: ubuntu-latest
-    if: >-
-      github.event.action == 'closed' &&
-      github.event.issue.state_reason == 'not_planned' &&
-      github.event.sender.login == github.event.issue.user.login &&
-      contains(github.event.issue.labels.*.name, 'sezione non funzionante')
+    if: github.event.action == 'closed' && github.event.issue.state_reason == 'not_planned'
     steps:
       - uses: actions/github-script@v7
         with:
           script: |
+            const repo = { owner: context.repo.owner, repo: context.repo.repo };
             const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
-              ...context.repo, username: context.payload.sender.login,
+              ...repo, username: context.payload.sender.login,
             });
-            // Chi gestisce la wiki puo segnare Offline anche una segnalazione aperta da lui.
-            if (['admin', 'write'].includes(data.permission) || data.role_name === 'triage') return;
-
-            const numero = { ...context.repo, issue_number: context.payload.issue.number };
-            await github.rest.issues.update({ ...numero, state: 'open' });
-            await github.rest.issues.update({ ...numero, state: 'closed', state_reason: 'completed' });
+            if (['admin', 'maintain', 'write', 'triage'].includes(data.role_name)) return;
+            const issue = { ...repo, issue_number: context.payload.issue.number };
+            await github.rest.issues.update({ ...issue, state: 'open' });
+            await github.rest.issues.update({ ...issue, state: 'closed', state_reason: 'completed' });

@@ -6,17 +6,16 @@ title: Segnalazioni
 !!! tip "Segnalazioni"
     Da questa pagina è possibile inviare segnalazioni oltre che monitorarne lo stato.<br>Ad ogni apertura viene caricato la tabella "Segnalazioni Attive" con le segnalazioni eventualmente aperte, mentre quando risolte vengono automaticamente eliminate dall'elenco.<br>Non esiste una tempistica certa in merito alla risoluzione della segnalazione stessa, dipende dalla complessità in base a cambiamenti/contromisure della fonte da cui l'addon attinge facendo l'estrapolazione.
 
-!!! warning "ATTENZIONE"
-    Le segnalazioni vanno fatte solamente quando è **TUTTA LA SEZIONE** non funzionante/accessibile con riportato errore addon e NON per alcuni link non funzionanti (un singolo link, tra tutti quelli presenti, può avere il flusso offline)<br> N.B.: **prima di inviare** la segnalazione, **testare bene** la sezione che presenta errore:<br>- svuotare cache Kodi<br>- dalla sezione "Help Me", cliccare "Update Code" per verificare eventuale aggiornamento addon<br>- verificare di avere correttamente [modificato i DNS sul router](../guide/dns.md#dnsrouter) se possibile o [modificato DNS sul singolo device](../guide/dns.md#dnsdispositivo) su cui è installato Kodi<br> - effettuare <a href="https://dnsleaktest.com" target="_blank">test dns</a> (selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati)<br>- testare sezione da differenti connessioni (fissa/mobile).
+!!! danger "ATTENZIONE"
+    Le segnalazioni vanno fatte solamente quando è **TUTTA LA SEZIONE** non funzionante/accessibile con riportato errore addon e NON per alcuni link non funzionanti (un singolo link, tra tutti quelli presenti, può avere il flusso offline)<br> N.B.: **prima di inviare** la segnalazione, **testare bene** la sezione che presenta errore:<br>- svuotare cache Kodi<br>- dalla sezione "Help Me", cliccare "Update Code" per verificare eventuale aggiornamento addon<br>- testare sezione da differenti connessioni (fissa/mobile).
 
-!!! important "Inviare una nuova segnalazione"
+!!! success "Inviare una nuova segnalazione"
     - Per inviare una segnalazione serve un account GitHub (gratuito): il pulsante "Invia Nuova Segnalazione" apre il modulo su GitHub, dove si accede con il proprio account.
     - Nel modulo compilare tutti i campi obbligatori: controlli preliminari, sezione, dispositivo e conferma finale. La nazione va scelta solo per Sport > Liste Canali > MPD (Nazioni).
     - Prima di aprire il modulo il pulsante verifica in automatico i DNS: la segnalazione si puo inviare solo con i DNS suggeriti dalla wiki (Cloudflare o OpenDNS), altrimenti viene spiegato il motivo.
-- La segnalazione resta associata al proprio nome utente GitHub, che compare nella colonna "Segnalato da".
+    - La segnalazione resta associata al proprio nome utente GitHub, che compare nella colonna "Segnalato da".
     - Eventuali segnalazioni gia presenti non vengono registrate di nuovo: la segnalazione doppia viene chiusa in automatico.
     - Dopo l'invio, ricaricare questa pagina per vedere la segnalazione nella tabella "Segnalazioni Attive".
-    - Stati: **In attesa** appena aperta, **In lavorazione** quando viene presa in carico, **Offline** se la fonte risulta chiusa o non gestibile dall'addon. Le segnalazioni risolte spariscono dall'elenco.
 
 <style>
   .ticket-container { max-width: 800px; margin: 0 auto; font-family: Arial, sans-serif; color: #fff; }
@@ -103,17 +102,6 @@ title: Segnalazioni
       .replace(/"/g, "&quot;");
   }
 
-  function haEtichetta(i, nome) {
-    return (i.labels || []).some(function(l) { return l.name === nome; });
-  }
-
-  // Offline: chiusa a mano con "Close as not planned". Le doppie e quelle con DNS non conformi
-  // sono chiuse allo stesso modo dal bot, quindi si escludono.
-  function isOffline(i) {
-    return i.state === "closed" && i.state_reason === "not_planned" &&
-      !haEtichetta(i, "duplicata") && !haEtichetta(i, "dns non conformi");
-  }
-
   function init() {
     document.getElementById("btn-refresh-list").addEventListener("click", loadReports);
     loadReports();
@@ -127,31 +115,34 @@ title: Segnalazioni
       btnRefresh.textContent = "Aggiornamento...";
     }
 
-    var api = "https://api.github.com/repos/" + REPO + "/issues?state=all&per_page=100&labels=" +
+    var base = "https://api.github.com/";
+    var aperte = base + "repos/" + REPO + "/issues?state=open&per_page=100&labels=" +
       encodeURIComponent("sezione non funzionante");
-
-    // GitHub restituisce al massimo 100 segnalazioni per pagina: si leggono tutte, comprese le chiuse.
-    function leggiPagina(n, finora) {
-      return fetch(api + "&page=" + n, { cache: "no-cache", headers: { "Accept": "application/vnd.github+json" } })
-        .then(function(res) { return res.json(); })
-        .then(function(list) {
-          if (!Array.isArray(list)) return list;
-          var tutte = finora.concat(list);
-          return list.length === 100 && n < 10 ? leggiPagina(n + 1, tutte) : tutte;
-        });
+    // Offline: segnalazioni chiuse a mano con "Close as not planned" (fonte chiusa o non gestibile).
+    // Le doppie e quelle con DNS non conformi, chiuse dal bot, restano escluse.
+    var offline = base + "search/issues?per_page=100&q=" + encodeURIComponent(
+      'repo:' + REPO + ' is:issue is:closed reason:"not planned" label:"sezione non funzionante"' +
+      ' -label:duplicata -label:"dns non conformi"');
+    
+    function leggi(url) {
+      return fetch(url, { cache: "no-cache", headers: { "Accept": "application/vnd.github+json" } })
+        .then(function(res) { return res.json(); });
     }
-
-    leggiPagina(1, [])
-      .then(function(list) {
-        if (!Array.isArray(list)) {
+    
+    Promise.all([leggi(aperte), leggi(offline)])
+      .then(function(risposte) {
+        var chiuse = risposte[1] && risposte[1].items;
+        if (!Array.isArray(risposte[0]) || !Array.isArray(chiuse)) {
           renderReportsError();
           return;
         }
+        var list = risposte[0].concat(chiuse);
         var items = list
-          .filter(function(i) { return !i.pull_request && (i.state === "open" || isOffline(i)); })
+          .filter(function(i) { return !i.pull_request; })
           .map(function(i) {
             var t = (i.title || "").replace(/^\[Segnalazione\]\s*/, "");
             var parts = t.split(" > ");
+            var inLavorazione = (i.labels || []).some(function(l) { return l.name === "in lavorazione"; });
             return {
               data: new Date(i.created_at).toLocaleDateString("it-IT"),
               sezione: parts.slice(0, 2).join(" > "),
@@ -159,7 +150,7 @@ title: Segnalazioni
               problema: "INTERA sezione non funzionante",
               utente: (i.user && i.user.login) || "",
               link: i.html_url || "",
-              stato: isOffline(i) ? "Offline" : haEtichetta(i, "in lavorazione") ? "In lavorazione" : "In attesa"
+              stato: i.state === "closed" ? "Offline" : inLavorazione ? "In lavorazione" : "In attesa"
             };
           });
         renderReports(items);

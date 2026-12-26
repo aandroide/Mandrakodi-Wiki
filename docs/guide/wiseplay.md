@@ -5,12 +5,12 @@
 !!! tip "Wiseplay"
     App alternativa di emergenza qualora Mandrakodi risulti non operativo <br> L'app utilizza una sua lista reperibile tramite bottone dedicato nel Bot '@MandraKodiBot'<br> **Wiseplay** è disponibile per Android Smartphone/Tablet/Tv/Chiavette/Box/Firestick<br> **Liftplay** è medesima app per dispositivi Apple
 
-!!! warning "Disponibilità dei contenuti"
-    La **lista è meno fornita rispetto Mandrakodi**, trattandosi di una soluzione temporanea di ripiego<br> Inutile quindi lamentarsene in merito
+!!! danger "Disponibilità dei contenuti"
+    La **lista è meno fornita e aggiornata rispetto Mandrakodi**, trattandosi di una soluzione temporanea di ripiego<br> Inutile quindi lamentarsene in merito
 
 ------
 
-!!! important "Fase 1 - Installazione"
+!!! success "Fase 1 - Installazione"
     **Installare** sul proprio dispositivo  
 
 ??? info "Wiseplay per Smartphone/Tablet"
@@ -35,7 +35,7 @@
 
 ------
 
-!!! important "Fase 2 - Importare lista"
+!!! success "Fase 2 - Importare lista"
       
 
 ??? info "Wiseplay/Liftplay"
@@ -46,5 +46,4 @@
     * Incollare/scrivere url della lista fornito con apposito bottone dal Bot '@MandraKodiBot'
 
 ------
-
 

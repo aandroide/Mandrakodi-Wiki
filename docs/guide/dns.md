@@ -4,23 +4,23 @@
 
 !!! tip "DNS: questi sconosciuti"
 
-❓ Cosa c'entra con KODI/MANDRAKODI?
+    ❓ Cosa c'entra con KODI/MANDRAKODI?
 
-La maggior parte dei siti di streaming italiani non ha server in Italia: la magistratura, non potendo chiuderli, chiede a tutti i provider Internet di oscurarli, ossia di cancellare i record dei siti dal loro database
-In questo modo, chiunque usi i loro DNS (tutti in pratica) non riuscirà a raggiungerli
-Alcuni siti cercano di contrastare questi continui oscuramenti cambiando dominio di frequente (pertanto a volte potrebbero andare, a volte no), altri invece hanno proprio rinunciato a modificarlo<br>
-Per provare se il vostro problema sia davvero legato ai DNS basta visitare con un browser lo stesso sito (esempio https://1.dlhd.sx)<br>
-Se la pagina non si apre, o se vi compare la scritta che il sito è sotto sequestro, avete i DNS di default
+    La maggior parte dei siti di streaming italiani non ha server in Italia: la magistratura, non potendo chiuderli, chiede a tutti i provider Internet di oscurarli, ossia di cancellare i record dei siti dal loro database
+    In questo modo, chiunque usi i loro DNS (tutti in pratica) non riuscirà a raggiungerli
+    Alcuni siti cercano di contrastare questi continui oscuramenti cambiando dominio di frequente (pertanto a volte potrebbero andare, a volte no), altri invece hanno proprio rinunciato a modificarlo<br>
+    Per provare se il vostro problema sia davvero legato ai DNS basta visitare con un browser lo stesso sito (esempio https://1.dlhd.sx)<br>
+    Se la pagina non si apre, o se vi compare la scritta che il sito è sotto sequestro, avete i DNS di default
 
-❓ Come posso RISOLVERE?
-Basta **cambiare** server DNS, impostandone uno che non oscura
+    ❓ Come posso RISOLVERE?
+    Basta **cambiare** server DNS, impostandone uno che non oscura
 
-!!! warning "DNS: obbligatori al giorno d'oggi!"
+!!! danger "DNS: obbligatori al giorno d'oggi!"
     Mandrakodi, come anche altri addon, non fa altro che visitare i vari siti per estrapolarne il contenuto, anch'esso **senza** aver impostato i **DNS**, **non** sarà in grado di **raggiungere** i vari **siti** delle porprie fonti web
 
 ------
 
-!!! important "<span id="dns">DNS suggeriti</span>"    
+!!! success "<span id="dns">DNS suggeriti</span>"
     Di seguito elenco DNS suggeriti per rete **fissa** e **mobile** (scegliere uno dei due proposti)
 
 ??? info "DNS rete fissa"
@@ -53,7 +53,7 @@ Basta **cambiare** server DNS, impostandone uno che non oscura
 
 ------
 
-!!! important "<span id="dnsrouter">Guide per router di rete fissa</span>"
+!!! success "<span id="dnsrouter">Guide per router di rete fissa</span>"
     Di seguito guide per impostare i DNS sui router dei principali Internet Service Provider Italiani (menù/voci **potrebbero variare leggermente** a seconda del modello e del firmware cambiato nel tempo)
 
 ??? info "Vodafone FTTC & FTTH (Station Wifi 6)"
@@ -211,7 +211,7 @@ Basta **cambiare** server DNS, impostandone uno che non oscura
 
 ------
 
-!!! important "<span id="dnsdispositivo">DNS su singolo dipositivo</span>"
+!!! success "<span id="dnsdispositivo">DNS su singolo dipositivo</span>"
     Di seguito guide per impostare i DNS sui **singolo dispositivo** ove router non disponga di opzione per inserirli al suo interno e per connessioni di rete mobile/hotspot 
 
 ??? info "Android Smartphone/Tablet (a seconda della marca e del modello, alcuni passaggi potrebbero essere diversi)"
@@ -307,7 +307,7 @@ Basta **cambiare** server DNS, impostandone uno che non oscura
     * Da app Downloader eseguire <a href="https://dnsleaktest.com" target="_blank">test dns</a> <br>
     * Selezionare "Extended test" e attendere, deve segnare ISP con nome dei dns impostati
 
-??? info "Alternativa Dns Changer: Firedns"
+!!! important "Alternativa Dns Changer: Firedns"
     **App open source gratuita**
 
     
