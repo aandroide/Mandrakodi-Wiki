@@ -1,0 +1,202 @@
+/* 01. Palette della Wiki. La barra Indigo e il selettore restano a Material. */
+[data-md-color-scheme="default"] {
+  --wiki-heading: #283593;
+  --wiki-link: #125bb0;
+  --wiki-hover: #0d47a1;
+  --wiki-primary: #3f51b5;
+  --wiki-on-fill: #fff;
+  --wiki-surface: #f3f6ff;
+  --wiki-line: #c1cbe1;
+  --wiki-tip: #006c66;
+  --wiki-warning: #984400;
+  --wiki-important: #5940b0;
+  --wiki-info: #1565c0;
+  --wiki-danger: #ba2436;
+  --wiki-success: #247235;
+  --wiki-mark: #ffea93;
+  --wiki-on-mark: #24202b;
+}
+
+[data-md-color-scheme="slate"] {
+  --wiki-heading: #c5caff;
+  --wiki-link: #90caf9;
+  --wiki-hover: #bae2ff;
+  --wiki-primary: #acb6ff;
+  --wiki-on-fill: #16192b;
+  --wiki-surface: #292e42;
+  --wiki-line: #505973;
+  --wiki-tip: #61dfcb;
+  --wiki-warning: #ffbb74;
+  --wiki-important: #cbb0ff;
+  --wiki-info: #80caff;
+  --wiki-danger: #ff949e;
+  --wiki-success: #94df96;
+  --wiki-mark: #ffdc72;
+  --wiki-on-mark: #191c2c;
+}
+
+/* 02. Gerarchia dei titoli e leggibilità del testo. */
+.md-content .md-typeset {
+  --md-typeset-mark-color: var(--wiki-mark);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.md-typeset :is(h1,h2,h3,h4,h5,h6) {
+  color: var(--wiki-heading);
+  font-weight: 650;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.md-typeset h2 {
+  padding-bottom: .28em;
+  border-bottom: 1px solid var(--wiki-line);
+}
+
+/* 03. Collegamenti nel testo. Escludere pulsanti e controlli del tema. */
+.md-content .md-typeset a[href]:not(.md-button,.headerlink,.md-content__button,.md-annotation__index) {
+  color: var(--wiki-link);
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+.md-content .md-typeset a[href]:not(.md-button,.headerlink,.md-content__button,.md-annotation__index):is(:hover,:focus-visible) {
+  color: var(--wiki-hover);
+  text-decoration-thickness: .13em;
+}
+
+/* 04. Azioni. Il pulsante di base è secondario con bordo. */
+.md-typeset a.md-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .5em 1em;
+  margin-block: .2em;
+  border: 2px solid var(--wiki-primary);
+  border-radius: .4rem;
+  color: var(--wiki-primary);
+  background: transparent;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.4;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.md-typeset a.md-button--primary {
+  background: var(--wiki-primary);
+  color: var(--wiki-on-fill);
+}
+.md-typeset a.md-button--download {
+  background: var(--wiki-link);
+  border-color: var(--wiki-link);
+  color: var(--wiki-on-fill);
+}
+.md-typeset a.md-button:is(:hover,:focus-visible) {
+  background: var(--wiki-hover);
+  border-color: var(--wiki-hover);
+  color: var(--wiki-on-fill);
+}
+
+/* 05. Avvisi e dettagli. Conservare le icone e le frecce di Material. */
+.md-typeset :is(.admonition,details) {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: 0;
+  overflow-wrap: anywhere;
+  font-size: .8rem;
+  border-radius: .42rem;
+}
+.md-typeset :is(.admonition-title,summary) {
+  font-size: inherit;
+  font-weight: 700;
+}
+.md-typeset .tip       { --wiki-tone: var(--wiki-tip); }
+.md-typeset .warning   { --wiki-tone: var(--wiki-warning); }
+.md-typeset .important { --wiki-tone: var(--wiki-important); }
+.md-typeset .info      { --wiki-tone: var(--wiki-info); }
+.md-typeset .danger    { --wiki-tone: var(--wiki-danger); }
+.md-typeset .success   { --wiki-tone: var(--wiki-success); }
+.md-typeset :is(.admonition,details):is(.tip,.warning,.important,.info,.danger,.success) {
+  border-color: var(--wiki-tone);
+  border-inline-start-width: .2rem;
+  box-shadow: none;
+}
+.md-typeset :is(.tip,.warning,.important,.info,.danger,.success) > :is(.admonition-title,summary) {
+  background-color: color-mix(in srgb, var(--wiki-tone) 10%, transparent);
+  color: var(--md-default-fg-color);
+}
+.md-typeset :is(.tip,.warning,.important,.info,.danger,.success) > :is(.admonition-title,summary)::before {
+  background-color: var(--wiki-tone);
+}
+
+/* 06. Tabelle a righe alternate con scorrimento locale. */
+.md-typeset .wiki-scroll {
+  overflow-x: auto;
+  margin-block: 1em;
+}
+.md-typeset table:not([class]) {
+  font-size: .76rem;
+  border-color: var(--wiki-line);
+  border-radius: .4rem;
+  width: 100%;
+}
+.md-typeset table:not([class]) th {
+  color: var(--wiki-on-fill);
+  background: var(--wiki-primary);
+}
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background-color: var(--wiki-surface);
+}
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: color-mix(in srgb, var(--wiki-link) 13%, transparent);
+}
+
+/* 07. Ricerca e ancore, compresi gli span vuoti delle guide. */
+.md-content .md-typeset mark {
+  color: var(--wiki-on-mark);
+  background: var(--wiki-mark);
+  border-radius: .12em;
+}
+.md-typeset [id] { scroll-margin-top: 6rem; }
+.md-typeset :is(h1,h2,h3,h4,h5,h6,p,li,details,.admonition):target,
+.md-typeset p:has(> span:target:empty) {
+  background-color: var(--wiki-surface);
+  box-shadow: -.18rem 0 var(--wiki-link);
+  border-radius: .12rem;
+}
+
+/* 08. Tastiera, schermi stretti e movimento ridotto. */
+.md-content .md-typeset :is(a,summary,[tabindex]):focus-visible {
+  outline: 3px solid var(--wiki-link);
+  outline-offset: 3px;
+}
+.md-typeset summary { min-height: 44px; }
+@media screen and (max-width: 30em) {
+  .md-typeset a.md-button { width: 100%; }
+  .md-typeset table:not([class]) :is(th,td) { padding: .65em .8em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset a.md-button,
+  .md-typeset table:not([class]) tr { transition: none; }
+}
+
+/* 09. Margini esterni sulla griglia, articolo a tutta colonna. */
+.md-main__inner.md-grid {
+  max-width: none;
+  padding-inline: .8rem;
+}
+.md-main .md-main__inner.md-grid > .md-content > .md-content__inner {
+  margin-inline: 0;
+}
+
+/* Non riservare spazio a un indice vuoto o a una sezione senza voci attive. */
+@media screen and (min-width: 60em) {
+  .md-main__inner .md-sidebar--secondary:not(:has(.md-nav__link)) {
+    display: none;
+  }
+}
+@media screen and (min-width: 76.25em) {
+  .md-main__inner .md-sidebar--primary:has(.md-nav--lifted):not(:has(.md-nav__item--active)) {
+    display: none;
+  }
+}
