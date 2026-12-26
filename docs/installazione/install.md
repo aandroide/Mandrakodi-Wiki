@@ -185,6 +185,10 @@
 !!! success "<span id="addon">Fase 2 - Installazione addon Mandrakodi</span>"
     Installare l'addon **Mandrakodi**
 
+!!! warning "Server di Kodi non raggiungibili"
+    Se il **Repository Ufficiale** di Kodi non risponde, prima di installare Mandrakodi seguire questa guida:<br><br>
+    [:material-book-open-page-variant: Server Kodi down](../guide/kodi_offline.md){ .md-button .md-button--primary }
+
 ??? info "Mandrakodi"
     **Guida Installazione**
 
