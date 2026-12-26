@@ -102,5 +102,8 @@
     
 ??? info "26) Posso aggiungere contenuti alla sezione "Preferiti" di Kodi?"
     **Motivo:** NO, l'addon recupera i link dei contenuti di volta in volta per mantenerli aggiornati<br>
-    **Soluzione:** **Non aggiungere MAI** link / sezioni nei "**Preferiti**" di Kodi 
-    
+    **Soluzione:** **Non aggiungere MAI** link / sezioni nei "**Preferiti**" di Kodi
+
+??? info "27) Non riesco a installare YouTube o le dipendenze dal Repository Ufficiale di Kodi"
+    **Motivo:** I server ufficiali di Kodi possono essere temporaneamente non raggiungibili  
+    **Soluzione:** Se si usa **Kodi 21 (Omega)**, installare gli zip a mano seguendo la guida [Server Kodi down](../guide/kodi_offline.md), poi proseguire con la [Guida Installazione](../installazione/install.md#addon)
