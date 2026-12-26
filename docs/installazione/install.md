@@ -181,7 +181,7 @@
     * Avviare Kodi, confermare attivazione delle dipendenze (senza modificare niente)
 
 !!! warning "Server di Kodi non raggiungibili"
-    Kodi è installato ma il **Repository Ufficiale** non risponde? Prima di passare alla Fase 2, installare YouTube e le altre dipendenze con questa guida:<br><br>
+    Il sito di Kodi non si apre o il **Repository Ufficiale** non risponde? Prima di passare alla Fase 2, installare Kodi, YouTube e le altre dipendenze con questa guida:<br><br>
     [:material-book-open-page-variant: Server Kodi down](../guide/kodi_offline.md){ .md-button .md-button--primary }
 
 ------

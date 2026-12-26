@@ -1,16 +1,32 @@
-[:material-book-open-page-variant: Torna alle Guide](../guide/tutorials.md){ .md-button .md-button--primary }  [:material-home: Torna alla Home](../index.md){.md-button .md-button--primary}  [:material-face-agent: Assistenza](../ask_help.md){ .md-button .md-button--primary }
+[:material-download: Torna all'Installazione](../installazione/install.md#addon){ .md-button .md-button--primary }  [:material-home: Torna alla Home](../index.md){.md-button .md-button--primary}  [:material-face-agent: Assistenza](../ask_help.md){ .md-button .md-button--primary }
 
 ------
 
 !!! tip "Server di Kodi non raggiungibili"
-    Se il **Repository Ufficiale** di Kodi non risponde, YouTube e le altre dipendenze di Mandrakodi si possono installare **a mano** da questa sorgente, aggiornata ogni settimana
+    Se il sito o il **Repository Ufficiale** di Kodi non rispondono, qui si trovano i file per installare Kodi e una sorgente, aggiornata ogni settimana, per installare **a mano** YouTube e le altre dipendenze di Mandrakodi
 
 !!! danger "Attenzione"
-    I file sono per **Kodi 21 (Omega)**. La versione si legge in "Impostazioni", "Informazioni di sistema"<br> Se il Repository Ufficiale funziona, **non serve** seguire questa guida
+    I file sono per **Kodi 21 (Omega)**. La versione si legge in "Impostazioni", "Informazioni di sistema"<br> Se il sito e il Repository Ufficiale funzionano, **non serve** seguire questa guida
 
 ------
 
-!!! success "Fase 1 - Aggiungere la sorgente"
+!!! success "Fase 1 - Installare Kodi"
+    Se Kodi 21 è **già installato**, passare alla Fase 2
+
+??? info "File di installazione Kodi 21.3"
+    Copie dei file ufficiali di Kodi, da usare se il sito di Kodi non si apre
+
+    | Dispositivo | File | Codice Downloader |
+    | --- | --- | --- |
+    | Firestick, Chiavette, Tv, Box (ARMV7A 32bit) | [Android 32bit](https://github.com/campipaolo/Mandrakodi-Wiki/releases/download/Files/kodi-21_3-Omega-armv7a.apk) | 1845018 |
+    | Smartphone, Tablet (ARMV8A 64bit) | [Android 64bit](https://github.com/campipaolo/Mandrakodi-Wiki/releases/download/Files/kodi-21_3-Omega-armv8a.apk) | 7541028 |
+    | Windows 64bit | [Windows](https://github.com/campipaolo/Mandrakodi-Wiki/releases/download/Files/kodi-21_3-Omega-winx64.exe) | |
+    | Mac con processore Apple | [macOS ARM64](https://github.com/campipaolo/Mandrakodi-Wiki/releases/download/Files/kodi-21_3-Omega-macarm64.dmg) | |
+    | Mac con processore Intel | [macOS Intel](https://github.com/campipaolo/Mandrakodi-Wiki/releases/download/Files/kodi-21_3-Omega-macx64.dmg) | |
+
+------
+
+!!! success "Fase 2 - Aggiungere la sorgente"
     I passaggi sono gli stessi della [Guida Installazione](../installazione/install.md#addon), cambia solo l'indirizzo
 
 ??? info "Inserimento Sorgente"
@@ -29,7 +45,7 @@
 
 ------
 
-!!! success "Fase 2 - Installare gli zip"
+!!! success "Fase 3 - Installare gli zip"
     Gli zip sono **numerati**: vanno installati tutti, **in ordine**, partendo da 01
 
 ??? info "Quale cartella scegliere"
@@ -59,5 +75,5 @@
 
 ------
 
-!!! success "Fase 3 - Installare Mandrakodi"
+!!! success "Fase 4 - Installare Mandrakodi"
     Terminati gli zip, proseguire con la [Guida Installazione](../installazione/install.md#addon)
