@@ -1,0 +1,63 @@
+[:material-book-open-page-variant: Torna alle Guide](../guide/tutorials.md){ .md-button .md-button--primary }  [:material-home: Torna alla Home](../index.md){.md-button .md-button--primary}  [:material-face-agent: Assistenza](../ask_help.md){ .md-button .md-button--primary }
+
+------
+
+!!! tip "Server di Kodi non raggiungibili"
+    Se il **Repository Ufficiale** di Kodi non risponde, YouTube e le altre dipendenze di Mandrakodi si possono installare **a mano** da questa sorgente, aggiornata ogni settimana
+
+!!! danger "Attenzione"
+    I file sono per **Kodi 21 (Omega)**. La versione si legge in "Impostazioni", "Informazioni di sistema"<br> Se il Repository Ufficiale funziona, **non serve** seguire questa guida
+
+------
+
+!!! success "Fase 1 - Aggiungere la sorgente"
+    I passaggi sono gli stessi della [Guida Installazione](../installazione/install.md#addon), cambia solo l'indirizzo
+
+??? info "Inserimento Sorgente"
+    **Avviare Kodi**
+
+    * Impostazioni, "**File**", "**Aggiungi sorgente**"
+    * Cliccare su "Nessuno" e inserire l'indirizzo completo:
+
+    ```text
+    https://campipaolo.github.io/kodi/
+    ```
+
+    * Dare un nome alla sorgente, ad esempio "Kodi Offline", e premere "OK"
+
+    N.B.: **non usare link brevi** (short link), la cartella si apre ma Kodi va in crash quando si sceglie uno zip
+
+------
+
+!!! success "Fase 2 - Installare gli zip"
+    Gli zip sono **numerati**: vanno installati tutti, **in ordine**, partendo da 01
+
+??? info "Quale cartella scegliere"
+    | Dispositivo | Cartella |
+    | --- | --- |
+    | Firestick, Chiavette, Tv, Box con Kodi 32bit (ARMV7A) | `Android_32bit_Firestick_TV_Box` |
+    | Smartphone, Tablet con Kodi 64bit (ARMV8A) | `Android_64bit` |
+    | Windows 64bit | `Windows_64bit` |
+    | Mac con processore Apple | `macOS_ARM` |
+    | Mac con processore Intel | `macOS_Intel` |
+
+    Conta la versione di **Kodi installata**, non quella del dispositivo
+
+??? info "Installazione"
+    **Avviare Kodi**
+
+    * Impostazioni, "**Add-on**", "**Installa da file zip**"
+    * Se richiesto, attivare le "**Sorgenti sconosciute**"
+    * Selezionare "Kodi Offline" e poi la cartella del proprio dispositivo
+    * Selezionare lo zip che inizia con **01** e attendere il messaggio "*Add-on installato*"
+    * Ripetere con **02**, **03** e così via fino all'ultimo
+
+    N.B.: `script.module.pytz` contiene molti file e può richiedere **un minuto o più**, non chiudere Kodi
+
+!!! warning "Solo per Windows"
+    Dopo ogni installazione **attendere 35 secondi** prima di riaprire "Installa da file zip"<br> Kodi 21 per Windows ha un difetto che può bloccarlo se si riapre subito la sorgente
+
+------
+
+!!! success "Fase 3 - Installare Mandrakodi"
+    Terminati gli zip, proseguire con la [Guida Installazione](../installazione/install.md#addon)

@@ -226,7 +226,8 @@
          ![kodi_source_select](../images/kodi_source_select.jpg)
     
     * **Fase 2: Installazione Add-on**
-      *Pre-requisito: Installare dal Repository Ufficiale l'add-on YouTube (questo passaggio scaricherà dei componenti aggiuntivi necessari per MandraKodi)*
+      *Pre-requisito: Installare dal Repository Ufficiale l'add-on YouTube (questo passaggio scaricherà dei componenti aggiuntivi necessari per MandraKodi)*<br>
+      Se il Repository Ufficiale non risponde, seguire la guida [Server Kodi down](../guide/kodi_offline.md)
     
       1. Cliccare sulla rotellina delle impostazioni:
     
